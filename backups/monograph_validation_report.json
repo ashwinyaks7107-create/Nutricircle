@@ -1,0 +1,235 @@
+{
+  "database": "nutrition",
+  "checks": {
+    "recipes": 159,
+    "ingredients": 1120,
+    "steps": 1047,
+    "monograph_sources": 100,
+    "orphan_ingredients": 0,
+    "orphan_steps": 0,
+    "orphan_sources": 0,
+    "duplicate_codes": [],
+    "duplicate_names": [],
+    "monograph_missing_children": [
+      {
+        "recipe_code": "IND-001",
+        "recipe_name": "Aloo Paratha",
+        "ingredients": 0,
+        "steps": 0
+      },
+      {
+        "recipe_code": "IND-002",
+        "recipe_name": "Chole Bhature",
+        "ingredients": 0,
+        "steps": 0
+      },
+      {
+        "recipe_code": "IND-003",
+        "recipe_name": "Bedmi Poori with Aloo Sabzi",
+        "ingredients": 0,
+        "steps": 0
+      },
+      {
+        "recipe_code": "IND-004",
+        "recipe_name": "Poha (Kanda Batata Style)",
+        "ingredients": 0,
+        "steps": 0
+      },
+      {
+        "recipe_code": "IND-006",
+        "recipe_name": "Dal Makhani (Traditional)",
+        "ingredients": 0,
+        "steps": 0
+      },
+      {
+        "recipe_code": "IND-007",
+        "recipe_name": "Rajma Chawal (Jammu Style)",
+        "ingredients": 0,
+        "steps": 0
+      },
+      {
+        "recipe_code": "IND-008",
+        "recipe_name": "Palak Paneer",
+        "ingredients": 0,
+        "steps": 0
+      },
+      {
+        "recipe_code": "IND-009",
+        "recipe_name": "Sarson ka Saag",
+        "ingredients": 0,
+        "steps": 0
+      },
+      {
+        "recipe_code": "IND-010",
+        "recipe_name": "Makki di Roti",
+        "ingredients": 0,
+        "steps": 0
+      },
+      {
+        "recipe_code": "IND-011",
+        "recipe_name": "Kadhi Pakora (Punjabi)",
+        "ingredients": 0,
+        "steps": 0
+      },
+      {
+        "recipe_code": "IND-012",
+        "recipe_name": "Baingan Bharta",
+        "ingredients": 0,
+        "steps": 0
+      },
+      {
+        "recipe_code": "IND-013",
+        "recipe_name": "Dal Baati Churma",
+        "ingredients": 0,
+        "steps": 0
+      },
+      {
+        "recipe_code": "IND-014",
+        "recipe_name": "Gatte ki Sabzi",
+        "ingredients": 0,
+        "steps": 0
+      },
+      {
+        "recipe_code": "IND-015",
+        "recipe_name": "Rogan Josh (Kashmiri Wazwan)",
+        "ingredients": 0,
+        "steps": 0
+      },
+      {
+        "recipe_code": "IND-016",
+        "recipe_name": "Dum Aloo (Kashmiri)",
+        "ingredients": 0,
+        "steps": 0
+      },
+      {
+        "recipe_code": "IND-017",
+        "recipe_name": "Yakhni (Kashmiri Lamb Yogurt Stew)",
+        "ingredients": 0,
+        "steps": 0
+      },
+      {
+        "recipe_code": "IND-018",
+        "recipe_name": "Chana Madra (Himachali Dham)",
+        "ingredients": 0,
+        "steps": 0
+      },
+      {
+        "recipe_code": "IND-019",
+        "recipe_name": "Siddu (Steamed Stuffed Wheat Bun)",
+        "ingredients": 0,
+        "steps": 0
+      },
+      {
+        "recipe_code": "IND-020",
+        "recipe_name": "Kafuli (Garhwali Spinach-Fenugreek Stew)",
+        "ingredients": 0,
+        "steps": 0
+      },
+      {
+        "recipe_code": "IND-021",
+        "recipe_name": "Aloo ke Gutke",
+        "ingredients": 0,
+        "steps": 0
+      },
+      {
+        "recipe_code": "IND-022",
+        "recipe_name": "Butter Chicken (Murgh Makhani)",
+        "ingredients": 0,
+        "steps": 0
+      },
+      {
+        "recipe_code": "IND-023",
+        "recipe_name": "Tandoori Chicken (Chargrilled)",
+        "ingredients": 0,
+        "steps": 0
+      },
+      {
+        "recipe_code": "IND-024",
+        "recipe_name": "Awadhi Mutton Biryani (Kacchi/Pakki)",
+        "ingredients": 0,
+        "steps": 0
+      },
+      {
+        "recipe_code": "IND-025",
+        "recipe_name": "Masala Chai (Traditional Spiced Milk Tea)",
+        "ingredients": 0,
+        "steps": 0
+      },
+      {
+        "recipe_code": "IND-026",
+        "recipe_name": "Masala Dosa (Fermented Rice-Lentil Crepe)",
+        "ingredients": 0,
+        "steps": 0
+      },
+      {
+        "recipe_code": "IND-027",
+        "recipe_name": "Idli with Sambar (Steamed Rice Cakes)",
+        "ingredients": 0,
+        "steps": 0
+      },
+      {
+        "recipe_code": "IND-028",
+        "recipe_name": "Medu Vada (Savory Black Gram Fritters)",
+        "ingredients": 0,
+        "steps": 0
+      },
+      {
+        "recipe_code": "IND-029",
+        "recipe_name": "Ven Pongal (Ghee-Tempered Rice & Moong)",
+        "ingredients": 0,
+        "steps": 0
+      },
+      {
+        "recipe_code": "IND-030",
+        "recipe_name": "Rava Upma (Roasted Semolina Pilaf)",
+        "ingredients": 0,
+        "steps": 0
+      },
+      {
+        "recipe_code": "IND-031",
+        "recipe_name": "Bisi Bele Bath (Spiced Lentil-Rice Hotpot)",
+        "ingredients": 0,
+        "steps": 0
+      },
+      {
+        "recipe_code": "IND-032",
+        "recipe_name": "Ragi Mudde (Steamed Finger Millet Balls)",
+        "ingredients": 0,
+        "steps": 0
+      },
+      {
+        "recipe_code": "IND-033",
+        "recipe_name": "Avial (Mixed Vegetables in Coconut-Curd)",
+        "ingredients": 0,
+        "steps": 0
+      },
+      {
+        "recipe_code": "IND-034",
+        "recipe_name": "Appam with Vegetable Stew (Ishtu)",
+        "ingredients": 0,
+        "steps": 0
+      },
+      {
+        "recipe_code": "IND-035",
+        "recipe_name": "Kerala Meen Moilee (Coconut Fish Stew)",
+        "ingredients": 0,
+        "steps": 0
+      }
+    ]
+  },
+  "aloo_paratha": {
+    "recipe_id": 752,
+    "recipe_code": "IND-001",
+    "recipe_name": "Aloo Paratha"
+  },
+  "malabar_parotta": {
+    "recipe_id": 786,
+    "recipe_code": "IND-036",
+    "recipe_name": "Malabar Parotta (Layered Flaky Griddle Flatbread)"
+  },
+  "moong_dal_chilla": {
+    "recipe_id": 435,
+    "recipe_code": "IND-005",
+    "recipe_name": "Moong Dal Chilla"
+  }
+}

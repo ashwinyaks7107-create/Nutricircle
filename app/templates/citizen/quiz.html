@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}{% if quiz_mode == 'household' %}Household Food Habits Quiz{% else %}Nutrition and Eating Habits Quiz{% endif %} – NutriCircle{% endblock %}
+{% block content %}
+<section class="page-header">
+    <div><p class="eyebrow">{% if quiz_mode == 'household' %}Homemaker · household meal planning{% else %}Personal habits and nutrition awareness{% endif %}</p>
+        <h1>{% if quiz_mode == 'household' %}Household nutrition quiz{% else %}Your nutrition quiz{% endif %}</h1>
+        <p>Share what fits your routine. Habit answers are not graded; knowledge answers include learning notes.</p>
+    </div>
+    <img class="title-image" src="{{ url_for('static', filename='images/nutrition-quiz.svg') }}" alt="Nutrition quiz clipboard">
+</section>
+
+<form class="quiz-form dynamic-quiz-form" method="post" action="{{ quiz_action or url_for('quiz.quiz') }}" data-dynamic-quiz>
+    <div class="quiz-controls">
+        <label>Difficulty
+            <select name="difficulty" data-quiz-difficulty>
+                {% for level in difficulty_levels %}<option value="{{ level }}" {% if difficulty == level %}selected{% endif %}>{{ level }}</option>{% endfor %}
+            </select>
+        </label>
+        <button class="button secondary small" type="submit" name="action" value="start_new">Start a new question set</button>
+    </div>
+    {% if questions %}
+    <div class="quiz-progress-header">
+        <span data-quiz-progress-label>Question 1 of {{ questions|length }}</span>
+        <span data-quiz-answered-label>0 answered</span>
+    </div>
+    <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="{{ questions|length }}" aria-valuenow="0" data-quiz-progress>
+        <span></span>
+    </div>
+    {% for question in questions %}
+    <fieldset class="quiz-question" data-quiz-step data-question-id="{{ question.question_id }}" data-required="{{ 'true' if question.is_required else 'false' }}">
+        <legend><span>{{ loop.index }}</span>{{ question.question_text }}{% if question.is_required %}<small>Required</small>{% else %}<small>Optional</small>{% endif %}</legend>
+        {% if question.question_type == 'short_answer' %}
+        <label class="quiz-short-answer">Your response
+            <textarea name="question_{{ question.question_id }}" rows="3" maxlength="500" data-quiz-input>{{ saved_answers.get(question.question_id|string, '') }}</textarea>
+        </label>
+        {% else %}
+        <div class="quiz-option-list">
+            {% for option in question.options %}
+            <label class="quiz-option">
+                <input type="radio" name="question_{{ question.question_id }}" value="{{ option.option_id }}"
+                       data-quiz-input {% if saved_answers.get(question.question_id|string) == option.option_id|string %}checked{% endif %}>
+                <span>{{ option.option_text }}</span>
+            </label>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </fieldset>
+    {% endfor %}
+    <nav class="quiz-step-controls" aria-label="Quiz questions">
+        <button class="button secondary" type="button" data-quiz-previous disabled>Previous</button>
+        <button class="button secondary" type="button" data-quiz-next>Next</button>
+    </nav>
+    <div class="quiz-submit-controls">
+        <button class="button secondary" type="submit" name="action" value="save_draft">Save and resume later</button>
+        <button class="button" type="submit" name="action" value="submit">Submit quiz</button>
+    </div>
+    {% else %}
+    <p class="empty-state">No active quiz questions are available.</p>
+    {% endif %}
+</form>
+{% endblock %}

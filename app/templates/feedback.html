@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Feedback – NutriCircle{% endblock %}
+{% block content %}
+<section class="auth-layout"><div class="auth-intro"><img class="title-image" src="{{ url_for('static', filename='images/nutrition-quiz.svg') }}" alt="Feedback"><p class="eyebrow">Help improve the platform</p><h1>Share feedback</h1><p>Your comments help refine educational content.</p></div><form class="form-card" method="post"><label>Rating<select name="rating"><option value="5">5 - Excellent</option><option value="4">4 - Good</option><option value="3">3 - Average</option><option value="2">2 - Fair</option><option value="1">1 - Poor</option></select></label><label>Your feedback<textarea name="message" rows="5" required></textarea></label><button class="button" type="submit">Submit feedback</button></form></section>
+{% endblock %}

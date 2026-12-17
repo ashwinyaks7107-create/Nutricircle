@@ -1,0 +1,575 @@
+{% extends 'base.html' %}
+{% block title %}Smart Daily Nutrition Tracker – NutriCircle{% endblock %}
+{% macro food_item_row(item) %}
+<div class="tracker-food-item" data-meal-item>
+    <div class="tracker-food-row">
+        <label>Search foods
+            <input type="search" name="food_search" data-food-search list="tracker-food-options"
+                   value="{% if item.get('food_id') == 'custom' %}Custom Food{% elif item.get('food_id') %}{% for food in foods %}{% if item.get('food_id')|string == food.food_id|string %}{{ food.food_name }} · {{ food.category_name }}{% if food.calories_kcal is not none %} · {{ food.calories_kcal }} kcal{% endif %}{% endif %}{% endfor %}{% else %}{{ item.get('food_search', '') }}{% endif %}"
+                   placeholder="Type a food name">
+        </label>
+        <label>Food item
+            <select name="food_id" data-food-select required>
+                <option value="">Choose a food</option>
+                {% for food in foods %}
+                <option value="{{ food.food_id }}"
+                    data-category="{{ food.category_name }}"
+                    data-food-serving-reference="{{ food.serving_reference or '' }}"
+                    data-calories="{{ food.calories_kcal if food.calories_kcal is not none else '' }}"
+                    data-protein="{{ food.protein_g if food.protein_g is not none else '' }}"
+                    data-carbohydrates="{{ food.carbohydrates_g if food.carbohydrates_g is not none else '' }}"
+                    data-fat="{{ food.fat_g if food.fat_g is not none else '' }}"
+                    data-fiber="{{ food.fiber_g if food.fiber_g is not none else '' }}"
+                    data-sugar="{{ food.sugar_g if food.sugar_g is not none else '' }}"
+                    data-quality="{{ food.data_quality or '' }}"
+                    {% if item.get('food_id')|string == food.food_id|string %}selected{% endif %}>
+                    {{ food.food_name }} · {{ food.category_name }}{% if food.calories_kcal is not none %} · {{ food.calories_kcal }} kcal{% endif %}
+                </option>
+                {% endfor %}
+                <option value="custom" {% if item.get('food_id') == 'custom' %}selected{% endif %}>Custom Food</option>
+            </select>
+        </label>
+        <label>Quantity
+            <input name="quantity_value" type="number" min="0.001" max="1000000" step="any"
+                   value="{{ item.get('quantity_value', '') }}" placeholder="e.g. 150" data-quantity-value>
+        </label>
+        <label>Measurement
+            <select name="quantity_unit" data-quantity-unit>
+                {% for unit, label in units %}
+                <option value="{{ unit }}" {% if item.get('quantity_unit', 'g') == unit %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <button class="text-button danger" type="button" data-remove-food aria-label="Remove food item">Remove</button>
+    </div>
+    <div class="tracker-custom-food" data-custom-food hidden>
+        <label>Food name
+            <input type="text" name="custom_food_name" maxlength="255" value="{{ item.get('custom_food_name', '') }}" placeholder="Food name">
+        </label>
+        <label>Food category
+            <input type="text" name="custom_category" maxlength="150" value="{{ item.get('custom_category', '') }}" placeholder="e.g. Homemade meal">
+        </label>
+        <p class="muted">Custom foods are saved to this meal, but nutrition is unavailable until a matching database food is selected.</p>
+    </div>
+    <input type="hidden" name="legacy_quantity_reference" value="{{ item.get('legacy_quantity_reference', '') }}">
+    <p class="tracker-reference" data-serving-reference></p>
+    <p class="tracker-conversion-note" data-conversion-note aria-live="polite">Nutrition preview will appear when the food and quantity are supported.</p>
+    <div class="tracker-item-nutrition" data-item-nutrition aria-live="polite"></div>
+</div>
+{% endmacro %}
+{% block content %}
+<section class="page-header">
+    <div>
+        <p class="eyebrow">Citizen · personal food habits</p>
+        <h1>Smart Daily Nutrition Tracker</h1>
+        <p>Record meals and quantities, then review the nutrition represented in your log.</p>
+    </div>
+    <img class="title-image" src="{{ url_for('static', filename='images/balanced-meal.svg') }}" alt="Meal tracking plate">
+</section>
+
+<section class="tracker-section tracker-date-section">
+    <form class="tracker-date-filter" method="get" action="{{ url_for('tracker.tracker') }}">
+        <label for="tracker-date">Daily summary date</label>
+        <input id="tracker-date" type="date" name="date" value="{{ selected_date.isoformat() }}">
+        <button class="button secondary" type="submit">View day</button>
+    </form>
+    <form method="post" action="{{ url_for('tracker.tracker') }}">
+        <input type="hidden" name="action" value="copy_previous_day">
+        <input type="hidden" name="selected_date" value="{{ selected_date.isoformat() }}">
+        <button class="button secondary" type="submit">Copy previous day to this date</button>
+    </form>
+    <p class="muted">Food database values are approximate estimates per 100 g. Nutrition is calculated only when a quantity can be converted using the food's stored reference or entered weight.</p>
+</section>
+
+<section id="intermittent-fasting" class="tracker-section fasting-planner" data-fasting-planner
+         data-schedule="{{ fasting.preferences.schedule_name }}"
+         data-eating-start="{{ fasting.preferences.eating_start }}"
+         data-eating-end="{{ fasting.preferences.eating_end }}"
+         data-fasting-start="{{ fasting.preferences.fasting_start }}"
+         data-reminders="{{ 'true' if fasting.preferences.reminders_enabled else 'false' }}"
+         data-reminder-open="{{ 'true' if fasting.preferences.reminder_window_open else 'false' }}"
+         data-reminder-close="{{ 'true' if fasting.preferences.reminder_window_close else 'false' }}"
+         data-reminder-fast-start="{{ 'true' if fasting.preferences.reminder_fasting_start else 'false' }}"
+         data-reminder-fast-complete="{{ 'true' if fasting.preferences.reminder_fasting_complete else 'false' }}"
+         {% if fasting.active_session %}data-session-started="{{ fasting.active_session.started_at.isoformat() }}"
+         data-session-planned="{{ fasting.active_session.planned_duration_minutes }}"{% endif %}>
+    <div class="section-heading">
+        <div><p class="eyebrow">Optional · change or stop whenever you choose</p><h2>Intermittent Fasting Planner</h2></div>
+        <span class="fasting-status" data-fasting-status>{{ fasting.status }}</span>
+    </div>
+    <p class="fasting-safety-note"><strong>Your wellbeing comes first.</strong> Intermittent fasting is optional and is not suitable for everyone. Children, pregnant or breastfeeding people, people with eating disorders, or people with medical conditions or medicines that may make fasting unsafe should seek appropriate medical guidance before considering it. Stop fasting if you feel hungry, dizzy, weak, or unwell; do not ignore warning symptoms. This planner does not provide medical advice or promise weight loss.</p>
+
+    <form class="fasting-settings-form" method="post" action="{{ url_for('tracker.tracker') }}" data-fasting-settings>
+        <input type="hidden" name="action" value="save_fasting_preferences">
+        <input type="hidden" name="selected_date" value="{{ selected_date.isoformat() }}">
+        <fieldset class="fasting-schedule-options">
+            <legend>Choose an optional schedule</legend>
+            {% for schedule_name in fasting_schedule_names %}
+            <label class="fasting-schedule-card {% if fasting.preferences.schedule_name == schedule_name %}selected{% endif %}"
+                   data-schedule-card data-schedule-name="{{ schedule_name }}">
+                <input type="radio" name="schedule_name" value="{{ schedule_name }}"
+                       {% if fasting.preferences.schedule_name == schedule_name %}checked{% endif %}>
+                <span class="fasting-card-copy">
+                    <strong>{{ schedule_name }}</strong>
+                    <small>{% if schedule_name == 'Normal Eating' %}No fasting window{% elif schedule_name == 'Custom' %}Set your own daily windows{% else %}{{ schedule_name.replace(':', ' hours fasting / ') }} hours eating{% endif %}</small>
+                </span>
+            </label>
+            {% endfor %}
+        </fieldset>
+
+        <div class="fasting-time-fields">
+            <label>Fasting starts<input type="time" name="fasting_start" value="{{ fasting.preferences.fasting_start }}" data-fast-start required></label>
+            <label>Eating window opens<input type="time" name="eating_start" value="{{ fasting.preferences.eating_start }}" data-eating-start-input required></label>
+            <label>Eating window closes<input type="time" name="eating_end" value="{{ fasting.preferences.eating_end }}" data-eating-end-input required></label>
+            <p class="fasting-duration-preview" data-duration-preview>
+                Fasting: {{ fasting.fasting_duration_label }} · Eating: {{ fasting.eating_duration_label }}
+            </p>
+        </div>
+        <div class="fasting-reminder-settings">
+            <label class="fasting-check"><input type="checkbox" name="reminders_enabled" {% if fasting.preferences.reminders_enabled %}checked{% endif %}> Enable optional browser reminders</label>
+            <div class="fasting-reminder-options" data-reminder-options>
+                <label><input type="checkbox" name="reminder_window_open" {% if fasting.preferences.reminder_window_open %}checked{% endif %}> Eating window opens</label>
+                <label><input type="checkbox" name="reminder_window_close" {% if fasting.preferences.reminder_window_close %}checked{% endif %}> Eating window closes</label>
+                <label><input type="checkbox" name="reminder_fasting_start" {% if fasting.preferences.reminder_fasting_start %}checked{% endif %}> Fasting starts</label>
+                <label><input type="checkbox" name="reminder_fasting_complete" {% if fasting.preferences.reminder_fasting_complete %}checked{% endif %}> Expected fasting completion</label>
+            </div>
+            <small class="muted">Browser reminders work only while this tracker page is open and notifications are allowed.</small>
+        </div>
+        <button class="button" type="submit">Save fasting plan</button>
+    </form>
+
+    <div class="fasting-dashboard-grid">
+        <article class="fasting-timer-card">
+            <div class="fasting-card-heading"><div><p class="eyebrow">Current session</p><h3>Fasting timer</h3></div>
+                <span data-live-fast-status>{{ fasting.active_session.status_label if fasting.active_session else fasting.status }}</span>
+            </div>
+            {% if fasting.active_session %}
+            <dl class="fasting-timer-details">
+                <div><dt>Fasting started</dt><dd>{{ fasting.active_session.started_at.strftime('%d %b, %H:%M') }}</dd></div>
+                <div><dt>Fasting duration</dt><dd>{{ fasting.active_session.planned_label }}</dd></div>
+                <div><dt>Time elapsed</dt><dd data-fast-elapsed>{{ fasting.active_session.duration_label }}</dd></div>
+                <div><dt>Remaining</dt><dd data-fast-remaining>{{ fasting.active_session.remaining_minutes // 60 }}h {{ "%02d"|format(fasting.active_session.remaining_minutes % 60) }}m</dd></div>
+                <div><dt>Expected completion</dt><dd data-fast-expected>{{ fasting.active_session.expected_end.strftime('%d %b, %H:%M') }}</dd></div>
+            </dl>
+            <div class="progress-track fasting-progress-track" role="progressbar" aria-label="Current fasting session progress" aria-valuenow="{{ fasting.fasting_progress }}" aria-valuemin="0" aria-valuemax="100">
+                <span data-fast-progress style="width:{{ fasting.fasting_progress }}%"></span>
+            </div>
+            <form method="post" action="{{ url_for('tracker.tracker') }}">
+                <input type="hidden" name="action" value="end_fasting">
+                <input type="hidden" name="selected_date" value="{{ selected_date.isoformat() }}">
+                <button class="button secondary" type="submit">End Fasting</button>
+            </form>
+            {% else %}
+            <p class="muted">No fasting session is active. Start one only if it feels right for you.</p>
+            <p>Planned fasting: <strong>{{ fasting.fasting_duration_label }}</strong> · Expected completion is based on the time you start.</p>
+            <form method="post" action="{{ url_for('tracker.tracker') }}">
+                <input type="hidden" name="action" value="start_fasting">
+                <input type="hidden" name="selected_date" value="{{ selected_date.isoformat() }}">
+                <button class="button" type="submit" {% if fasting.normal_eating %}disabled{% endif %}>Start Fasting</button>
+            </form>
+            {% endif %}
+        </article>
+
+        <article class="fasting-window-card">
+            <p class="eyebrow">Today's selected plan</p><h3>{{ fasting.preferences.schedule_name }}</h3>
+            {% if fasting.normal_eating %}
+            <p>Normal Eating is selected. There is no fasting or restricted eating window.</p>
+            {% else %}
+            <div class="fasting-window-times">
+                <span><small>Eating</small><strong>{{ fasting.preferences.eating_start }} – {{ fasting.preferences.eating_end }}</strong><small>{{ fasting.eating_duration_label }}</small></span>
+                <span><small>Fasting</small><strong>{{ fasting.preferences.eating_end }} – {{ fasting.preferences.eating_start }}</strong><small>{{ fasting.fasting_duration_label }}</small></span>
+            </div>
+            <label class="fasting-progress-label">Daily fasting progress <strong>{{ fasting.fasting_minutes_today // 60 }}h {{ "%02d"|format(fasting.fasting_minutes_today % 60) }}m / {{ fasting.fasting_duration_label }}</strong></label>
+            <div class="progress-track" role="progressbar" aria-label="Daily fasting progress" aria-valuenow="{{ fasting.fasting_progress }}" aria-valuemin="0" aria-valuemax="100"><span style="width:{{ fasting.fasting_progress }}%"></span></div>
+            <label class="fasting-progress-label">Eating window progress <strong>{{ fasting.eating_progress }}%</strong></label>
+            <div class="progress-track" role="progressbar" aria-label="Eating window progress" aria-valuenow="{{ fasting.eating_progress }}" aria-valuemin="0" aria-valuemax="100"><span style="width:{{ fasting.eating_progress }}%"></span></div>
+            {% endif %}
+            <p class="muted">Meals are always saved. A meal outside this window is noted for your awareness, never rejected or deleted.</p>
+        </article>
+    </div>
+
+    <div class="fasting-weekly-overview">
+        <article><span>Weekly consistency</span><strong>{{ fasting.weekly_consistency }}%</strong><small>{{ fasting.weekly_completed }} completed day{% if fasting.weekly_completed != 1 %}s{% endif %} out of 7</small></article>
+        <article><span>Completed sessions</span><strong>{{ fasting.weekly_completed }}</strong></article>
+        <article><span>Interrupted sessions</span><strong>{{ fasting.weekly_interrupted }}</strong></article>
+        <article><span>Average recorded duration</span><strong>{{ fasting.weekly_average_label }}</strong></article>
+    </div>
+
+    <div class="fasting-history">
+        <div class="section-heading"><div><p class="eyebrow">Selected day and prior 6 days</p><h3>Daily and weekly fasting history</h3></div></div>
+        <p class="muted">Schedule: {{ fasting.preferences.schedule_name }} · Daily planned fast: {% if fasting.normal_eating %}none{% else %}{{ fasting.fasting_duration_label }}{% endif %} · Daily eating window: {% if fasting.normal_eating %}none{% else %}{{ fasting.eating_duration_label }}{% endif %}</p>
+        {% for record in fasting.weekly_sessions %}
+        <article class="fasting-history-record">
+            <div class="fasting-history-summary">
+                <span><strong>{{ record.started_at.strftime('%a, %d %b') }}</strong> · {{ record.started_at.strftime('%H:%M') }}–{{ record.ended_at.strftime('%H:%M') }}</span>
+                <span>{{ record.duration_label }} · {{ record.status_label }}</span>
+            </div>
+            <details>
+                <summary>Edit or delete this record</summary>
+                <form class="fasting-edit-form" method="post" action="{{ url_for('tracker.edit_fasting_session', fasting_id=record.session_id) }}">
+                    <label>Started<input type="datetime-local" name="started_at" value="{{ record.started_at.strftime('%Y-%m-%dT%H:%M') }}" required></label>
+                    <label>Ended<input type="datetime-local" name="ended_at" value="{{ record.ended_at.strftime('%Y-%m-%dT%H:%M') }}" required></label>
+                    <label>Status<select name="completion_status"><option value="completed" {% if record.completion_status == 'completed' %}selected{% endif %}>Completed</option><option value="interrupted" {% if record.completion_status == 'interrupted' %}selected{% endif %}>Interrupted</option></select></label>
+                    <button class="button secondary small" type="submit">Update record</button>
+                </form>
+                <form method="post" action="{{ url_for('tracker.delete_fasting_session', fasting_id=record.session_id) }}" onsubmit="return confirm('Delete this fasting history record?');">
+                    <input type="hidden" name="selected_date" value="{{ selected_date.isoformat() }}">
+                    <button class="text-button danger" type="submit">Delete record</button>
+                </form>
+            </details>
+        </article>
+        {% else %}<p class="muted">No fasting sessions recorded in this seven-day period.</p>{% endfor %}
+        <p class="muted">Only sessions you start and end are included; there are no fasting targets or reminders when Normal Eating is selected.</p>
+    </div>
+</section>
+
+<nav class="tracker-section-navigation" aria-label="Meal and hydration sections">
+    <a class="button secondary small" href="#record-meal">Record a Meal</a>
+    <a class="button secondary small" href="#water-tracker">Water Tracker</a>
+</nav>
+
+<section id="record-meal" class="tracker-layout tracker-main-layout" data-smart-tracker>
+    <form class="form-card tracker-meal-form" method="post" action="{{ url_for('tracker.tracker') }}" data-meal-form>
+        <div class="section-heading">
+            <div><p class="eyebrow">{% if form_values.get('meal_id') %}Edit saved meal{% else %}Record a meal{% endif %}</p><h2>{% if form_values.get('meal_id') %}Update meal{% else %}Record a meal{% endif %}</h2></div>
+        </div>
+        <input type="hidden" name="action" value="save_meal">
+        <input type="hidden" name="meal_id" value="{{ form_values.get('meal_id', '') }}">
+        <input type="hidden" name="selected_date" value="{{ selected_date.isoformat() }}">
+        <label>Meal type
+            <select name="meal_name" required>
+                {% for meal_type in meal_types %}<option value="{{ meal_type }}" {% if form_values.get('meal_name') == meal_type %}selected{% endif %}>{{ meal_type }}</option>{% endfor %}
+            </select>
+        </label>
+        <div class="tracker-form-pair">
+            <label>Meal date<input type="date" name="meal_date" value="{{ form_values.get('meal_date', selected_date.isoformat()) }}" required></label>
+            <label>Meal time<input type="time" name="meal_time" value="{{ form_values.get('meal_time', '') }}" required></label>
+        </div>
+        <div class="section-heading tracker-items-heading">
+            <div><h3>Food items</h3><p class="muted">Add each food separately with its own quantity and unit.</p></div>
+            <button class="button secondary small" type="button" data-add-food>Add Food Item</button>
+        </div>
+        <div class="tracker-food-list" data-food-list>
+            {% for item in form_values['items'] %}{{ food_item_row(item) }}{% endfor %}
+        </div>
+        <div class="tracker-live-total" data-live-meal-total aria-live="polite">Nutrition preview appears when supported values are available.</div>
+        <label>Personal notes<textarea name="notes" rows="3" maxlength="2000" placeholder="Optional notes about this meal">{{ form_values.get('notes', '') }}</textarea></label>
+        <button class="button" type="submit">{% if form_values.get('meal_id') %}Update Meal{% else %}Save Meal{% endif %}</button>
+        {% if form_values.get('meal_id') %}<a class="text-button" href="{{ url_for('tracker.tracker', date=selected_date.isoformat()) }}">Cancel editing</a>{% endif %}
+    </form>
+
+    <section id="water-tracker" class="tracker-panel tracker-water-panel">
+        <p class="eyebrow">Your hydration log</p><h2>Water Tracker</h2>
+        <p><strong>{{ "%.0f"|format(water_total) }} ml</strong> recorded on {{ selected_date.strftime('%d %b') }}
+            {% if water_goal %} / {{ "%.0f"|format(water_goal) }} ml{% endif %}
+        </p>
+        {% if water_goal %}<div class="progress-track" role="progressbar" aria-label="Water goal progress" aria-valuenow="{{ water_progress }}" aria-valuemin="0" aria-valuemax="100"><span style="width:{{ water_progress }}%"></span></div>{% else %}<p class="muted">Set an optional water goal above; no default target is imposed.</p>{% endif %}
+        <form class="tracker-water-form" method="post" action="{{ url_for('tracker.tracker') }}">
+            <input type="hidden" name="action" value="add_water">
+            <label>Amount<input type="number" name="quantity_ml" min="0.001" max="10000" step="any" required placeholder="e.g. 250"></label>
+            <label>Unit<select name="water_unit"><option value="ml">Millilitres (ml)</option><option value="l">Litres (L)</option></select></label>
+            <input type="hidden" name="water_date" value="{{ selected_date.isoformat() }}">
+            <button class="button" type="submit">Add water</button>
+        </form>
+        <h3>Entries for this date</h3>
+        {% for entry in water_entries %}
+        <div class="tracker-water-entry">
+            <form method="post" action="{{ url_for('tracker.edit_water', water_id=entry.water_id) }}">
+                <input type="hidden" name="selected_date" value="{{ selected_date.isoformat() }}">
+                <label class="sr-only" for="water-{{ entry.water_id }}">Water quantity in millilitres</label>
+                <input id="water-{{ entry.water_id }}" type="number" name="quantity_ml" min="1" max="10000" step="any" value="{{ entry.quantity_ml }}" required>
+                <span>ml</span><button class="text-button" type="submit">Update</button>
+            </form>
+            <form method="post" action="{{ url_for('tracker.delete_water', water_id=entry.water_id) }}">
+                <input type="hidden" name="selected_date" value="{{ selected_date.isoformat() }}">
+                <button class="text-button danger" type="submit">Delete</button>
+            </form>
+        </div>
+        {% else %}<p class="muted">No water entries for this date.</p>{% endfor %}
+        <h3>Recent daily water history</h3>
+        <ul class="tracker-water-history">
+            {% for day in water_history %}<li><span>{{ day.water_date.strftime('%d %b %Y') }}</span><strong>{{ "%.0f"|format(day.total_ml) }} ml</strong></li>
+            {% else %}<li class="muted">No water history recorded yet.</li>{% endfor %}
+        </ul>
+    </section>
+</section>
+
+<section class="tracker-section">
+    <div class="section-heading">
+        <div><p class="eyebrow">{{ selected_date.strftime('%A, %d %B %Y') }}</p><h2>Nutrition summary</h2></div>
+        <div class="tracker-day-controls">
+            <nav class="tracker-day-navigation" aria-label="Daily summary navigation">
+                <a class="button secondary small" href="{{ url_for('tracker.tracker', date=previous_date.isoformat()) }}" aria-label="View previous day">Previous day</a>
+                {% if selected_date != today %}
+                <a class="button secondary small" href="{{ url_for('tracker.tracker', date=today.isoformat()) }}">Today</a>
+                {% endif %}
+                <a class="button secondary small" href="{{ url_for('tracker.tracker', date=next_date.isoformat()) }}" aria-label="View next day">Next day</a>
+            </nav>
+            <span class="tracker-count">{{ today_meals|length }} meal{% if today_meals|length != 1 %}s{% endif %} recorded</span>
+        </div>
+    </div>
+    <div class="tracker-nutrition-grid">
+        {% for nutrient in daily_nutrition %}
+        <article class="tracker-stat-card">
+            <span>{{ nutrient.label }}</span>
+            {% if nutrient.value is not none %}
+            <strong>{{ "%.1f"|format(nutrient.value) }} <small>{{ nutrient.unit }}</small></strong>
+            {% if nutrient.status == 'partial' %}<small class="muted">Known items only · partial total</small>{% endif %}
+            {% else %}
+            <strong class="tracker-unavailable">Unavailable</strong>
+            <small class="muted">No supported nutrition values recorded</small>
+            {% endif %}
+        </article>
+        {% endfor %}
+    </div>
+    <p class="tracker-disclaimer">Totals describe recorded items only. A partial log or unsupported quantity may make totals incomplete; estimated food data is not medical advice.</p>
+    {% if daily_score %}
+    <article class="tracker-daily-score">
+        <div><p class="eyebrow">Optional · informational only</p><h3>Daily meal score</h3></div>
+        <strong>{{ daily_score.score }}<small> / 100</small></strong>
+        <p>This reflects what was logged, not your health or the quality of your choices. It is not a medical assessment.</p>
+        <p>Points are the sum of meal logging (20), food variety (20), fruit and vegetable variety (20), recorded protein (15), recorded fibre (15), and a water log (10).</p>
+        <ul>{% for component in daily_score.components %}<li>{{ component.label }}: {{ component.score }} / {{ component.maximum }}</li>{% endfor %}</ul>
+    </article>
+    {% endif %}
+    <h3 class="tracker-subheading">Meal-wise breakdown</h3>
+    <div class="tracker-breakdown-grid">
+        {% for meal in meal_breakdown %}
+        <article class="tracker-breakdown-card">
+            <div><strong>{{ meal.name }}</strong><span>{{ meal.meal_count }} recorded</span></div>
+            <div class="tracker-breakdown-nutrients">
+                {% for nutrient in meal.nutrients %}
+                <span>{{ nutrient.label }}
+                    {% if nutrient.value is not none %}<strong>{{ "%.1f"|format(nutrient.value) }} {{ nutrient.unit }}</strong>
+                    {% else %}<strong class="muted">Unavailable</strong>{% endif %}
+                </span>
+                {% endfor %}
+            </div>
+            {% if meal.summary.status == 'partial' %}<small class="muted">Partial total; some items unavailable.</small>{% endif %}
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="tracker-section tracker-goals">
+    <div class="section-heading">
+        <div><p class="eyebrow">Your choices · not prescriptions</p><h2>Personal nutrition goals</h2></div>
+    </div>
+    <p class="muted">Goals are optional and start unset. Choose values that suit your preferences; general estimates are not medical or dietary prescriptions.</p>
+    <div class="tracker-goal-grid">
+        {% for progress in goal_progress %}
+        <article class="tracker-goal-card">
+            <div class="tracker-goal-label"><strong>{{ progress.label }}</strong>
+                {% if progress.goal %}
+                <span>{% if progress.value is not none %}{{ "%.1f"|format(progress.value) }} / {% else %}— / {% endif %}{{ "%.1f"|format(progress.goal) }} {{ progress.unit }}</span>
+                {% if progress.remaining is not none %}<small>{% if progress.label == 'Sugar upper reference' %}Room below reference: {% else %}Remaining: {% endif %}{{ "%.1f"|format(progress.remaining) }} {{ progress.unit }}</small>{% endif %}
+                {% else %}<span>No goal set</span>{% endif %}
+                {% if progress.partial %}<small class="muted">Partial nutrition data</small>{% endif %}
+            </div>
+            {% if progress.goal %}
+            <div class="progress-track" role="progressbar" aria-label="{{ progress.label }} progress" aria-valuenow="{{ progress.percent }}" aria-valuemin="0" aria-valuemax="100"><span style="width:{{ progress.percent }}%"></span></div>
+            {% else %}<div class="progress-track goal-unset"><span></span></div>{% endif %}
+        </article>
+        {% endfor %}
+    </div>
+    <form class="tracker-goals-form" method="post" action="{{ url_for('tracker.tracker') }}">
+        <input type="hidden" name="action" value="save_goals">
+        <input type="hidden" name="selected_date" value="{{ selected_date.isoformat() }}">
+        <label>Calories (kcal)<input type="number" name="calorie_goal_kcal" min="0.1" max="1000000" step="any" value="{{ goals.get('calorie_goal_kcal') or '' }}" placeholder="Optional"></label>
+        <label>Protein (g)<input type="number" name="protein_goal_g" min="0.1" max="1000000" step="any" value="{{ goals.get('protein_goal_g') or '' }}" placeholder="Optional"></label>
+        <label>Carbohydrates (g)<input type="number" name="carbohydrates_goal_g" min="0.1" max="1000000" step="any" value="{{ goals.get('carbohydrates_goal_g') or '' }}" placeholder="Optional"></label>
+        <label>Fat (g)<input type="number" name="fat_goal_g" min="0.1" max="1000000" step="any" value="{{ goals.get('fat_goal_g') or '' }}" placeholder="Optional"></label>
+        <label>Fibre (g)<input type="number" name="fiber_goal_g" min="0.1" max="1000000" step="any" value="{{ goals.get('fiber_goal_g') or '' }}" placeholder="Optional"></label>
+        <label>Optional sugar reference (g)<input type="number" name="sugar_goal_g" min="0.1" max="1000000" step="any" value="{{ goals.get('sugar_goal_g') or '' }}" placeholder="Optional"></label>
+        <label>Water goal (ml)<input type="number" name="water_goal_ml" min="0.1" max="1000000" step="any" value="{{ goals.get('water_goal_ml') or '' }}" placeholder="Optional"></label>
+        <label>Dietary preference
+            <select name="dietary_preference">
+                {% for preference in ('', 'No preference', 'Vegetarian', 'Vegan', 'Eggetarian', 'Pescatarian') %}
+                <option value="{{ preference }}" {% if goals.get('dietary_preference', '') == preference %}selected{% endif %}>{% if preference %}{{ preference }}{% else %}Not set{% endif %}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label class="tracker-score-toggle"><input type="checkbox" name="daily_score_enabled" {% if goals.get('daily_score_enabled') %}checked{% endif %}> Show my optional daily meal score</label>
+        <button class="button" type="submit">Save my goals</button>
+    </form>
+</section>
+
+<section class="tracker-section tracker-suggestions">
+    <div class="section-heading"><div><p class="eyebrow">Based on today's recorded data</p><h2>Food habit suggestions</h2></div></div>
+    <ul class="tracker-suggestion-list">
+        {% for suggestion in suggestions %}<li>{{ suggestion }}</li>{% endfor %}
+    </ul>
+    {% if recommendations %}
+    <div class="tracker-recommendation-grid">
+        {% for recommendation in recommendations %}
+        <article>
+            <h3>{{ recommendation.title }} ideas</h3>
+            <p>{{ recommendation.reason }}</p>
+            {% if recommendation.foods %}<p class="tracker-food-ideas">{{ recommendation.foods|join(', ') }}</p>{% else %}<p class="muted">No matching items were available in the food database.</p>{% endif %}
+        </article>
+        {% endfor %}
+    </div>
+    <p class="muted">Seasonal availability varies by location. Suggestions are informational, based on the foods already in NutriCircle.</p>
+    {% endif %}
+</section>
+
+<section class="tracker-section tracker-history-section">
+    <div class="section-heading"><div><p class="eyebrow">Your saved entries</p><h2>Meal history</h2></div></div>
+    {% if favorite_meals %}
+    <div class="tracker-favorite-list">
+        <h3>Saved favourite meals</h3>
+        {% for meal in favorite_meals %}
+        <article class="tracker-favorite-card">
+            <div><strong>{{ meal.meal_name }}</strong><span>{{ meal.meal_date.strftime('%d %b %Y') }} · {{ meal.meal_time }}</span></div>
+            <p>{{ meal.items|map(attribute='food_name')|join(', ') }}</p>
+            <div class="tracker-history-actions">
+                <a class="button secondary small" href="{{ url_for('tracker.edit_meal', meal_id=meal.meal_id) }}">Edit meal</a>
+                <form method="post" action="{{ url_for('tracker.toggle_meal_favorite', meal_id=meal.meal_id) }}">
+                    <input type="hidden" name="selected_date" value="{{ selected_date.isoformat() }}">
+                    <button class="text-button" type="submit">Remove favourite</button>
+                </form>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% endif %}
+    <form class="tracker-history-filter" method="get" action="{{ url_for('tracker.tracker') }}">
+        <input type="hidden" name="date" value="{{ selected_date.isoformat() }}">
+        <label>From<input type="date" name="from_date" value="{{ history_from.isoformat() }}"></label>
+        <label>To<input type="date" name="to_date" value="{{ history_to.isoformat() }}"></label>
+        <label>Search food or category<input type="search" name="search" value="{{ search }}" maxlength="100" placeholder="e.g. rice"></label>
+        <button class="button secondary" type="submit">Filter history</button>
+    </form>
+    <div class="tracker-history-list">
+        {% for record in history %}
+        <article class="tracker-history-card">
+            <div class="tracker-history-heading">
+                <div><p class="eyebrow">{{ record.meal_date.strftime('%d %B %Y') }} · {{ record.meal_time }}</p><h3>{{ record.meal_name }}</h3></div>
+                <div class="tracker-history-actions">
+                    <a class="button secondary small" href="{{ url_for('tracker.edit_meal', meal_id=record.meal_id) }}">Edit</a>
+                    <form method="post" action="{{ url_for('tracker.toggle_meal_favorite', meal_id=record.meal_id) }}">
+                        <input type="hidden" name="selected_date" value="{{ selected_date.isoformat() }}">
+                        <button class="text-button" type="submit">{{ 'Remove favourite' if record.is_favorite else 'Save favourite' }}</button>
+                    </form>
+                    <form method="post" action="{{ url_for('tracker.delete_meal', meal_id=record.meal_id) }}" onsubmit="return confirm('Delete this meal and its food items?');">
+                        <input type="hidden" name="selected_date" value="{{ selected_date.isoformat() }}">
+                        <button class="text-button danger" type="submit">Delete</button>
+                    </form>
+                </div>
+            </div>
+            <div class="tracker-history-items">
+                {% for item in record['items'] %}
+                <article class="tracker-history-item">
+                    <div><strong>{{ item.food_name }}</strong><span>{{ item.category_name }}</span></div>
+                    <p class="tracker-quantity">{{ item.quantity_reference or 'Quantity not recorded' }}</p>
+                    {% if item.nutrition %}
+                        <p class="tracker-history-macros">
+                            {% set displayed_nutrients = namespace(any=false) %}
+                            {% for key, label, unit, field in nutrient_definitions %}
+                                {% if item.nutrition[key] is not none %}{% if displayed_nutrients.any %} · {% endif %}{{ label }} {{ "%.1f"|format(item.nutrition[key]) }} {{ unit }}{% set displayed_nutrients.any = true %}{% endif %}
+                            {% endfor %}
+                        </p>
+                    <small class="muted">{{ item.conversion_note }}{% if item.data_quality %} · {{ item.data_quality }}{% endif %}</small>
+                    {% if item.vitamins or item.minerals %}
+                    <small class="muted">Qualitative database notes, not quantity-scaled:
+                        {% if item.vitamins %}Vitamins: {{ item.vitamins }}{% endif %}
+                        {% if item.vitamins and item.minerals %} · {% endif %}
+                        {% if item.minerals %}Minerals: {{ item.minerals }}{% endif %}
+                    </small>
+                    {% endif %}
+                    {% else %}<p class="muted">Nutrition data unavailable{% if item.conversion_note %}: {{ item.conversion_note }}{% endif %}</p>{% endif %}
+                </article>
+                {% else %}<p class="muted">No food items attached.</p>{% endfor %}
+            </div>
+            <div class="tracker-record-total">
+                <strong>Meal nutrition</strong>
+                {% if record.nutrition_summary.has_data %}
+                {% for key, label, unit, field in nutrient_definitions %}
+                    {% set value = record.nutrition_summary['values'][key] %}
+                    {% if value is not none %}<span>{{ label }} {{ "%.1f"|format(value) }} {{ unit }}</span>{% endif %}
+                {% endfor %}
+                {% if record.nutrition_summary.status == 'partial' %}<span class="muted">Partial total; some items are unavailable.</span>{% endif %}
+                {% else %}<span class="muted">Nutrition data unavailable</span>{% endif %}
+            </div>
+            {% if record.notes %}<p class="muted tracker-record-notes">{{ record.notes }}</p>{% endif %}
+        </article>
+        {% else %}<p class="empty-state">No meals match this date range and search.</p>{% endfor %}
+    </div>
+</section>
+
+<section class="tracker-section tracker-analytics-section">
+    <div class="section-heading"><div><p class="eyebrow">Review recorded habits</p><h2>Weekly and monthly analytics</h2></div></div>
+    <form class="tracker-analytics-filter" method="get" action="{{ url_for('tracker.tracker') }}">
+        <input type="hidden" name="date" value="{{ selected_date.isoformat() }}">
+        <label>Report period<select name="range"><option value="week" {% if analytics_range == 'week' %}selected{% endif %}>Weekly (7 days)</option><option value="month" {% if analytics_range == 'month' %}selected{% endif %}>Monthly</option></select></label>
+        <label>{% if analytics_range == 'week' %}Last day of week{% else %}Month to review{% endif %}<input type="date" name="anchor_date" value="{{ anchor_date.isoformat() }}"></label>
+        <button class="button secondary" type="submit">Update report</button>
+        <span class="muted">{{ analytics_from.strftime('%d %b %Y') }} – {{ analytics_to.strftime('%d %b %Y') }}</span>
+    </form>
+    <div class="tracker-analytics-overview">
+        <article><span>Days with meals</span><strong>{{ days_with_meals }} / {{ analytics_days }}</strong></article>
+        <article><span>Recording consistency</span><strong>{{ meal_consistency }}%</strong></article>
+    </div>
+    <div class="tracker-average-grid">
+        <h3>Average per recorded day with nutrition data</h3>
+        {% for average in average_nutrition %}
+        <article><span>{{ average.label }}</span>
+            {% if average.value is not none %}<strong>{{ "%.1f"|format(average.value) }} {{ average.unit }}</strong><small>{{ average.days }} day{% if average.days != 1 %}s{% endif %} with values</small>
+            {% else %}<strong class="muted">Unavailable</strong><small>No supported data in this period</small>{% endif %}
+        </article>
+        {% endfor %}
+    </div>
+    <div class="tracker-chart-grid">
+        {% for chart in charts %}
+        <article class="tracker-chart-card">
+            <h3>{{ chart.label }} ({{ chart.unit }})</h3>
+            <div class="tracker-chart" role="group" aria-label="{{ chart.label }} by day from {{ analytics_from }} to {{ analytics_to }}">
+                {% for point in chart.points %}
+                <a class="tracker-chart-column" href="{{ url_for('tracker.tracker', date=point.date.isoformat()) }}" title="{{ point.date.strftime('%d %b') }}: {% if point.value is not none %}{{ '%.1f'|format(point.value) }} {{ chart.unit }}{% if point.partial %} (partial){% endif %}{% else %}unavailable{% endif %}" aria-label="View {{ point.date.strftime('%d %b %Y') }}: {% if point.value is not none %}{{ '%.1f'|format(point.value) }} {{ chart.unit }}{% else %}unavailable{% endif %}">
+                    <div class="tracker-chart-bar {% if point.partial %}partial{% endif %}" style="height:{{ point.height }}%"></div>
+                    <small>{{ point.date.strftime('%d') }}</small>
+                </a>
+                {% endfor %}
+            </div>
+            <p class="muted">Averages are calculated only for days with recorded nutrient values; missing values are not treated as zero. Incomplete nutrition records may understate a day's total.</p>
+            <p class="muted">Bars use recorded known values; incomplete days are marked as partial.</p>
+        </article>
+        {% endfor %}
+    </div>
+    <div class="tracker-analytics-lower">
+        <article class="tracker-panel">
+            <h3>Meal-wise calorie comparison</h3>
+            {% for meal in comparison %}
+            <div class="tracker-comparison-row"><span>{{ meal.name }} <small>({{ meal.count }} entries)</small></span>
+                {% if meal.calories is not none %}<strong>{{ "%.1f"|format(meal.calories) }} kcal{% if meal.status == 'partial' %} · partial{% endif %}</strong>{% else %}<strong class="muted">Unavailable</strong>{% endif %}
+            </div>
+            {% endfor %}
+        </article>
+        <article class="tracker-panel">
+            <h3>Frequently recorded foods</h3>
+            <ol class="tracker-frequent-foods">{% for food in frequent_foods %}<li><span>{{ food.name }}</span><strong>{{ food.count }} time{% if food.count != 1 %}s{% endif %}</strong></li>
+            {% else %}<li class="muted">No food entries in this period.</li>{% endfor %}</ol>
+            <h3>Catalog-based variety ideas</h3>
+            {% if food_alternatives %}
+            <ul class="tracker-alternative-list">
+                {% for alternative in food_alternatives %}
+                <li><strong>For {{ alternative.original }}</strong> (per 100 g):
+                    {% for food in alternative.alternatives %}
+                    <span>{{ food.name }} — {{ "%.1f"|format(food.protein) }} g protein,
+                        {{ "%.1f"|format(food.fiber) }} g fibre, {{ "%.1f"|format(food.sugar) }} g sugar</span>{% if not loop.last %}; {% endif %}
+                    {% endfor %}
+                </li>
+                {% endfor %}
+            </ul>
+            <p class="muted">Same-category foods are shown only when catalog data records higher protein or fibre and no greater sugar per 100 g. This is a variety comparison, not a health ranking; preparation and portions matter.</p>
+            {% else %}<p class="muted">No same-category alternatives with complete comparable nutrition data were found for the most recorded foods.</p>{% endif %}
+        </article>
+    </div>
+</section>
+
+<datalist id="tracker-food-options">
+    {% for food in foods %}<option value="{{ food.food_name }} · {{ food.category_name }}{% if food.calories_kcal is not none %} · {{ food.calories_kcal }} kcal{% endif %}"></option>{% endfor %}
+    <option value="Custom Food"></option>
+</datalist>
+<template data-food-item-template>{{ food_item_row({'food_id': '', 'quantity_value': '', 'quantity_unit': 'g', 'custom_food_name': '', 'custom_category': '', 'legacy_quantity_reference': ''}) }}</template>
+{% endblock %}

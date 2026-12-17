@@ -1,0 +1,889 @@
+{
+  "source_pdf": "C:\\Users\\NISARGA\\Downloads\\Verified Dataset of 100 Authentic Indian Recipes (Complete Monograph IND-001 to IND-100).pdf",
+  "before": {
+    "recipes": 60,
+    "ingredients": 812,
+    "steps": 818
+  },
+  "supplied": 100,
+  "new": [
+    {
+      "id": "IND-001",
+      "recipe_id": 752,
+      "name": "Aloo Paratha"
+    },
+    {
+      "id": "IND-002",
+      "recipe_id": 753,
+      "name": "Chole Bhature"
+    },
+    {
+      "id": "IND-003",
+      "recipe_id": 754,
+      "name": "Bedmi Poori with Aloo Sabzi"
+    },
+    {
+      "id": "IND-004",
+      "recipe_id": 755,
+      "name": "Poha (Kanda Batata Style)"
+    },
+    {
+      "id": "IND-006",
+      "recipe_id": 756,
+      "name": "Dal Makhani (Traditional)"
+    },
+    {
+      "id": "IND-007",
+      "recipe_id": 757,
+      "name": "Rajma Chawal (Jammu Style)"
+    },
+    {
+      "id": "IND-008",
+      "recipe_id": 758,
+      "name": "Palak Paneer"
+    },
+    {
+      "id": "IND-009",
+      "recipe_id": 759,
+      "name": "Sarson ka Saag"
+    },
+    {
+      "id": "IND-010",
+      "recipe_id": 760,
+      "name": "Makki di Roti"
+    },
+    {
+      "id": "IND-011",
+      "recipe_id": 761,
+      "name": "Kadhi Pakora (Punjabi)"
+    },
+    {
+      "id": "IND-012",
+      "recipe_id": 762,
+      "name": "Baingan Bharta"
+    },
+    {
+      "id": "IND-013",
+      "recipe_id": 763,
+      "name": "Dal Baati Churma"
+    },
+    {
+      "id": "IND-014",
+      "recipe_id": 764,
+      "name": "Gatte ki Sabzi"
+    },
+    {
+      "id": "IND-015",
+      "recipe_id": 765,
+      "name": "Rogan Josh (Kashmiri Wazwan)"
+    },
+    {
+      "id": "IND-016",
+      "recipe_id": 766,
+      "name": "Dum Aloo (Kashmiri)"
+    },
+    {
+      "id": "IND-017",
+      "recipe_id": 767,
+      "name": "Yakhni (Kashmiri Lamb Yogurt Stew)"
+    },
+    {
+      "id": "IND-018",
+      "recipe_id": 768,
+      "name": "Chana Madra (Himachali Dham)"
+    },
+    {
+      "id": "IND-019",
+      "recipe_id": 769,
+      "name": "Siddu (Steamed Stuffed Wheat Bun)"
+    },
+    {
+      "id": "IND-020",
+      "recipe_id": 770,
+      "name": "Kafuli (Garhwali Spinach-Fenugreek Stew)"
+    },
+    {
+      "id": "IND-021",
+      "recipe_id": 771,
+      "name": "Aloo ke Gutke"
+    },
+    {
+      "id": "IND-022",
+      "recipe_id": 772,
+      "name": "Butter Chicken (Murgh Makhani)"
+    },
+    {
+      "id": "IND-023",
+      "recipe_id": 773,
+      "name": "Tandoori Chicken (Chargrilled)"
+    },
+    {
+      "id": "IND-024",
+      "recipe_id": 774,
+      "name": "Awadhi Mutton Biryani (Kacchi/Pakki)"
+    },
+    {
+      "id": "IND-025",
+      "recipe_id": 775,
+      "name": "Masala Chai (Traditional Spiced Milk Tea)"
+    },
+    {
+      "id": "IND-026",
+      "recipe_id": 776,
+      "name": "Masala Dosa (Fermented Rice-Lentil Crepe)"
+    },
+    {
+      "id": "IND-027",
+      "recipe_id": 777,
+      "name": "Idli with Sambar (Steamed Rice Cakes)"
+    },
+    {
+      "id": "IND-028",
+      "recipe_id": 778,
+      "name": "Medu Vada (Savory Black Gram Fritters)"
+    },
+    {
+      "id": "IND-029",
+      "recipe_id": 779,
+      "name": "Ven Pongal (Ghee-Tempered Rice & Moong)"
+    },
+    {
+      "id": "IND-030",
+      "recipe_id": 780,
+      "name": "Rava Upma (Roasted Semolina Pilaf)"
+    },
+    {
+      "id": "IND-031",
+      "recipe_id": 781,
+      "name": "Bisi Bele Bath (Spiced Lentil-Rice Hotpot)"
+    },
+    {
+      "id": "IND-032",
+      "recipe_id": 782,
+      "name": "Ragi Mudde (Steamed Finger Millet Balls)"
+    },
+    {
+      "id": "IND-033",
+      "recipe_id": 783,
+      "name": "Avial (Mixed Vegetables in Coconut-Curd)"
+    },
+    {
+      "id": "IND-034",
+      "recipe_id": 784,
+      "name": "Appam with Vegetable Stew (Ishtu)"
+    },
+    {
+      "id": "IND-035",
+      "recipe_id": 785,
+      "name": "Kerala Meen Moilee (Coconut Fish Stew)"
+    },
+    {
+      "id": "IND-036",
+      "recipe_id": 786,
+      "name": "Malabar Parotta (Layered Flaky Griddle Flatbread)"
+    },
+    {
+      "id": "IND-037",
+      "recipe_id": 787,
+      "name": "Puttu and Kadala Curry (Steamed Rice-Coconut Cylinders with Black Chickpea Curry)"
+    },
+    {
+      "id": "IND-038",
+      "recipe_id": 788,
+      "name": "Chettinad Chicken Curry (Roasted Spice & Coconut Pepper Chicken)"
+    },
+    {
+      "id": "IND-039",
+      "recipe_id": 789,
+      "name": "Tomato Pepper Rasam (Tamarind, Black Pepper & Cumin Digestive Broth)"
+    },
+    {
+      "id": "IND-040",
+      "recipe_id": 790,
+      "name": "Thayir Sadam (Tempered Probiotic Yogurt Rice with Pomegranate)"
+    },
+    {
+      "id": "IND-041",
+      "recipe_id": 791,
+      "name": "Hyderabadi Kacchi Gosht Dum Biryani (Raw-Marinated Mutton & Basmati Pilaf)"
+    },
+    {
+      "id": "IND-042",
+      "recipe_id": 792,
+      "name": "Pesarattu (Whole Green Mung Bean & Ginger Savory Crepe)"
+    },
+    {
+      "id": "IND-043",
+      "recipe_id": 793,
+      "name": "Gutti Vankaya Kura (Roasted Peanut, Sesame & Coconut Stuffed Baby Brinjals)"
+    },
+    {
+      "id": "IND-044",
+      "recipe_id": 794,
+      "name": "Gongura Pachadi (Tangy Red Sorrel Leaves & Roasted Chilli Chutney)"
+    },
+    {
+      "id": "IND-045",
+      "recipe_id": 795,
+      "name": "Coorg Pandi Curry (Kodava Dark Roasted Spice & Kachampuli Pork Curry)"
+    },
+    {
+      "id": "IND-046",
+      "recipe_id": 796,
+      "name": "Neer Dosa (Feather-Light Unfermented Water-Rice Lacy Crepes)"
+    },
+    {
+      "id": "IND-047",
+      "recipe_id": 797,
+      "name": "Mangalorean Fish Gassi (Byadagi Chilli, Coconut & Tamarind Coastal Curry)"
+    },
+    {
+      "id": "IND-048",
+      "recipe_id": 798,
+      "name": "Chitranna (Turmeric, Lemon & Peanut Tempered Rice)"
+    },
+    {
+      "id": "IND-049",
+      "recipe_id": 799,
+      "name": "French Beans Poriyal (Mustard-Tempered Steamed Green Beans with Coconut)"
+    },
+    {
+      "id": "IND-050",
+      "recipe_id": 800,
+      "name": "South Indian Filter Kaapi (Brass-Percolated Chicory Coffee with Frothed Milk)"
+    },
+    {
+      "id": "IND-051",
+      "recipe_id": 801,
+      "name": "Shorshe Ilish (Hilsa Fish Steamed in Pungent Mustard-Poppy Seed Emulsion)"
+    },
+    {
+      "id": "IND-052",
+      "recipe_id": 802,
+      "name": "Machher Jhol (Light Cumin-Ginger Rohu Fish & Potato Stew)"
+    },
+    {
+      "id": "IND-053",
+      "recipe_id": 803,
+      "name": "Kosha Mangsho (Slow-Caramelized Bengali Goat Curry)"
+    },
+    {
+      "id": "IND-054",
+      "recipe_id": 804,
+      "name": "Shukto (Bittersweet Mixed Vegetable Medley in Mustard-Poppy Milk Sauce)"
+    },
+    {
+      "id": "IND-055",
+      "recipe_id": 805,
+      "name": "Narkel Diye Cholar Dal (Coconut & Raisin Spiced Bengal Gram Lentils)"
+    },
+    {
+      "id": "IND-056",
+      "recipe_id": 806,
+      "name": "Luchi and Niramish Aloor Dum (Puffed White-Flour Bread & Satvik Spiced Potatoes)"
+    },
+    {
+      "id": "IND-057",
+      "recipe_id": 807,
+      "name": "Aloo Posto (Potatoes Simmered in Nutty White Poppy Seed Paste)"
+    },
+    {
+      "id": "IND-058",
+      "recipe_id": 808,
+      "name": "Begun Bhaja (Mustard-Oil Pan-Fried Spiced Aubergine Discs)"
+    },
+    {
+      "id": "IND-059",
+      "recipe_id": 809,
+      "name": "Mishti Doi (Caramelized Red Fermented Sweet Yogurt)"
+    },
+    {
+      "id": "IND-060",
+      "recipe_id": 810,
+      "name": "Odia Dalma (Pigeon Pea & Root Vegetable Stew with Roasted Cumin-Chilli)"
+    },
+    {
+      "id": "IND-061",
+      "recipe_id": 811,
+      "name": "Dahi Pakhala Bhata (Overnight Fermented Probiotic Rice in Tempered Water)"
+    },
+    {
+      "id": "IND-062",
+      "recipe_id": 812,
+      "name": "Chhena Poda (Caramelized Baked Cottage Cheese & Cardamom Cake)"
+    },
+    {
+      "id": "IND-063",
+      "recipe_id": 813,
+      "name": "Litti Chokha (Roasted Gram-Stuffed Whole Wheat Balls with Smoked Eggplant-Potato Mash)"
+    },
+    {
+      "id": "IND-064",
+      "recipe_id": 814,
+      "name": "Sattu Paratha (Roasted Chickpea Flour Stuffed Flatbread)"
+    },
+    {
+      "id": "IND-065",
+      "recipe_id": 815,
+      "name": "Khajuria Thekua (Crisp Whole-Wheat, Jaggery & Fennel Festive Biscuit)"
+    },
+    {
+      "id": "IND-066",
+      "recipe_id": 816,
+      "name": "Jharkhandi Dhuska (Puffed Savory Rice & Chana Dal Fried Bread)"
+    },
+    {
+      "id": "IND-067",
+      "recipe_id": 817,
+      "name": "Bilahi-Thekera Masor Tenga (Assamese Tangy Tomato & Dried Mangosteen Fish Stew)"
+    },
+    {
+      "id": "IND-068",
+      "recipe_id": 818,
+      "name": "Amitar Khar (Assamese Alkaline Raw Papaya & Pulse Starter)"
+    },
+    {
+      "id": "IND-069",
+      "recipe_id": 819,
+      "name": "Aloo Pitika (Assamese Raw Mustard Oil & Bhoot Jolokia Potato Mash)"
+    },
+    {
+      "id": "IND-070",
+      "recipe_id": 820,
+      "name": "Manipuri Eromba (Steamed Vegetables & Fermented Fish Umami Mash)"
+    },
+    {
+      "id": "IND-071",
+      "recipe_id": 821,
+      "name": "Kangshoi (Oil-Free Seasonal Greens, Root & Dried Fish Broth)"
+    },
+    {
+      "id": "IND-072",
+      "recipe_id": 822,
+      "name": "Khasi Jadoh (Pork-Stock & Black Sesame Red Hill Rice Pilaf)"
+    },
+    {
+      "id": "IND-073",
+      "recipe_id": 823,
+      "name": "Mizo Bai (Steamed Seasonal Vegetables with Fermented Bamboo Shoot & Soda)"
+    },
+    {
+      "id": "IND-074",
+      "recipe_id": 824,
+      "name": "Sikkimese Vegetable Thukpa (Himalayan Wheat Noodle & Ginger-Garlic Broth)"
+    },
+    {
+      "id": "IND-075",
+      "recipe_id": 825,
+      "name": "Chhurpi Ningro Curry (Fiddlehead Ferns & Soft Fermented Yak/Cow Cheese)"
+    },
+    {
+      "id": "IND-076",
+      "recipe_id": 826,
+      "name": "Puneri / Kolhapuri Misal Pav (Sprouted Moth Bean Curry with Farsan & Bread Rolls)"
+    },
+    {
+      "id": "IND-077",
+      "recipe_id": 827,
+      "name": "Puran Poli (Sweet Chana Dal, Jaggery & Nutmeg Stuffed Flatbread)"
+    },
+    {
+      "id": "IND-078",
+      "recipe_id": 828,
+      "name": "Sabudana Khichdi (Soaked Tapioca Pearls with Roasted Peanuts & Cumin)"
+    },
+    {
+      "id": "IND-079",
+      "recipe_id": 829,
+      "name": "Bhajaniche Thalipeeth (Five-Grain Roasted Multigrain Savory Flatbread)"
+    },
+    {
+      "id": "IND-080",
+      "recipe_id": 830,
+      "name": "Mumbai Batata Vada Pav (Garlic-Chilli Spiced Potato Fritter in Soft Bread Roll)"
+    },
+    {
+      "id": "IND-081",
+      "recipe_id": 831,
+      "name": "Bharli Vangi (Roasted Peanut, Coconut & Goda Masala Stuffed Baby Eggplants)"
+    },
+    {
+      "id": "IND-082",
+      "recipe_id": 832,
+      "name": "Jowar Bhakri with Pitla-Zunka (Sorghum Flatbread & Spiced Chickpea Flour Scramble)"
+    },
+    {
+      "id": "IND-083",
+      "recipe_id": 833,
+      "name": "Konkani Solkadhi (Kokum Berry & Coconut Milk Digestive Cooler)"
+    },
+    {
+      "id": "IND-084",
+      "recipe_id": 834,
+      "name": "Khaman Dhokla (Steamed Spongy Gram Flour Cake with Sweet-Tangy Tempering)"
+    },
+    {
+      "id": "IND-085",
+      "recipe_id": 835,
+      "name": "Methi Thepla (Fenugreek & Yogurt Spiced Whole-Wheat Travel Flatbread)"
+    },
+    {
+      "id": "IND-086",
+      "recipe_id": 836,
+      "name": "Surti Undhiyu (Winter Root Vegetables & Fenugreek Dumplings Casserole)"
+    },
+    {
+      "id": "IND-087",
+      "recipe_id": 837,
+      "name": "Gujarati Kadhi (Silky Sweet-Sour Buttermilk & Ginger-Cinnamon Curry)"
+    },
+    {
+      "id": "IND-088",
+      "recipe_id": 838,
+      "name": "Khandvi (Rolled Silky Gram Flour & Buttermilk Pinwheel Crepes)"
+    },
+    {
+      "id": "IND-089",
+      "recipe_id": 839,
+      "name": "Dudhi Handvo (Baked Fermented Rice-Lentil & Bottle Gourd Savory Cake)"
+    },
+    {
+      "id": "IND-090",
+      "recipe_id": 840,
+      "name": "Goan Xitti Kodi (Tangy Coconut, Kashmiri Chilli & Tirphal Fish Curry)"
+    },
+    {
+      "id": "IND-091",
+      "recipe_id": 841,
+      "name": "Goan Pork Vindaloo (Toddy Vinegar, Garlic & Kashmiri Chilli Braise)"
+    },
+    {
+      "id": "IND-092",
+      "recipe_id": 842,
+      "name": "Goan Chicken Xacuti (Roasted Coconut, Poppy Seed & 14-Spice Curry)"
+    },
+    {
+      "id": "IND-093",
+      "recipe_id": 843,
+      "name": "Malwa Dal Bafla (Boiled & Baked Spiced Wheat Dumplings with Panchmel Dal)"
+    },
+    {
+      "id": "IND-094",
+      "recipe_id": 844,
+      "name": "Indori Bhutte ka Kees (Spiced Grated Fresh Sweet Corn & Milk Mash)"
+    },
+    {
+      "id": "IND-095",
+      "recipe_id": 845,
+      "name": "Chhattisgarhi Chila with Roasted Tamatar Chutney (Savory Rice Flour Crepe)"
+    },
+    {
+      "id": "IND-096",
+      "recipe_id": 846,
+      "name": "Chhattisgarhi Fara (Steamed Rice-Flour Dumplings Tempered with Sesame & Curry Leaves)"
+    },
+    {
+      "id": "IND-097",
+      "recipe_id": 847,
+      "name": "Punjabi Anda Bhurji (Spiced Onion-Tomato-Ginger Scrambled Eggs)"
+    },
+    {
+      "id": "IND-098",
+      "recipe_id": 848,
+      "name": "Dhaba-Style Anda Masala (Pan-Seared Boiled Eggs in Roasted Onion-Tomato Gravy)"
+    },
+    {
+      "id": "IND-099",
+      "recipe_id": 849,
+      "name": "Punjabi Matka Lassi (Hand-Churned Probiotic Yogurt & Malai Drink)"
+    },
+    {
+      "id": "IND-100",
+      "recipe_id": 850,
+      "name": "Aam Panna (Char-Roasted Raw Green Mango, Roasted Cumin & Mint Cooler)"
+    }
+  ],
+  "updated": [
+    {
+      "id": "IND-005",
+      "recipe_id": 435,
+      "name": "Moong Dal Chilla"
+    }
+  ],
+  "skipped": [],
+  "uncertain": [],
+  "failed": [],
+  "missing_information": [
+    {
+      "id": "IND-001",
+      "name": "Aloo Paratha",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-002",
+      "name": "Chole Bhature",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-003",
+      "name": "Bedmi Poori with Aloo Sabzi",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-004",
+      "name": "Poha (Kanda Batata Style)",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-005",
+      "name": "Moong Dal Chilla",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-006",
+      "name": "Dal Makhani (Traditional)",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-007",
+      "name": "Rajma Chawal (Jammu Style)",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-008",
+      "name": "Palak Paneer",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-009",
+      "name": "Sarson ka Saag",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-010",
+      "name": "Makki di Roti",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-011",
+      "name": "Kadhi Pakora (Punjabi)",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-012",
+      "name": "Baingan Bharta",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-013",
+      "name": "Dal Baati Churma",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-014",
+      "name": "Gatte ki Sabzi",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-015",
+      "name": "Rogan Josh (Kashmiri Wazwan)",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-016",
+      "name": "Dum Aloo (Kashmiri)",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-017",
+      "name": "Yakhni (Kashmiri Lamb Yogurt Stew)",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-018",
+      "name": "Chana Madra (Himachali Dham)",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-019",
+      "name": "Siddu (Steamed Stuffed Wheat Bun)",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-020",
+      "name": "Kafuli (Garhwali Spinach-Fenugreek Stew)",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-021",
+      "name": "Aloo ke Gutke",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-022",
+      "name": "Butter Chicken (Murgh Makhani)",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-023",
+      "name": "Tandoori Chicken (Chargrilled)",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-024",
+      "name": "Awadhi Mutton Biryani (Kacchi/Pakki)",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-025",
+      "name": "Masala Chai (Traditional Spiced Milk Tea)",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-026",
+      "name": "Masala Dosa (Fermented Rice-Lentil Crepe)",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-027",
+      "name": "Idli with Sambar (Steamed Rice Cakes)",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-028",
+      "name": "Medu Vada (Savory Black Gram Fritters)",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-029",
+      "name": "Ven Pongal (Ghee-Tempered Rice & Moong)",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-030",
+      "name": "Rava Upma (Roasted Semolina Pilaf)",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-031",
+      "name": "Bisi Bele Bath (Spiced Lentil-Rice Hotpot)",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-032",
+      "name": "Ragi Mudde (Steamed Finger Millet Balls)",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-033",
+      "name": "Avial (Mixed Vegetables in Coconut-Curd)",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-034",
+      "name": "Appam with Vegetable Stew (Ishtu)",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-035",
+      "name": "Kerala Meen Moilee (Coconut Fish Stew)",
+      "missing": [
+        "complete ingredient list",
+        "preparation and cooking instructions",
+        "serving and storage details",
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-042",
+      "name": "Pesarattu (Whole Green Mung Bean & Ginger Savory Crepe)",
+      "missing": [
+        "complete nutrition values"
+      ]
+    },
+    {
+      "id": "IND-079",
+      "name": "Bhajaniche Thalipeeth (Five-Grain Roasted Multigrain Savory Flatbread)",
+      "missing": [
+        "complete nutrition values"
+      ]
+    }
+  ],
+  "after": {
+    "recipes": 159,
+    "ingredients": 1110,
+    "steps": 1035,
+    "monograph_sources": 100
+  },
+  "staged_records": 100
+}

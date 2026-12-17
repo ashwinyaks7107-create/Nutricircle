@@ -1,0 +1,461 @@
+{
+  "scope": "IND-036 through IND-100",
+  "recipes": [
+    {
+      "code": "IND-036",
+      "recipe_id": 786,
+      "name": "Malabar Parotta (Layered Flaky Griddle Flatbread)",
+      "ingredients": 4,
+      "steps": 4
+    },
+    {
+      "code": "IND-037",
+      "recipe_id": 787,
+      "name": "Puttu and Kadala Curry (Steamed Rice-Coconut Cylinders with Black Chickpea Curry)",
+      "ingredients": 5,
+      "steps": 4
+    },
+    {
+      "code": "IND-038",
+      "recipe_id": 788,
+      "name": "Chettinad Chicken Curry (Roasted Spice & Coconut Pepper Chicken)",
+      "ingredients": 6,
+      "steps": 4
+    },
+    {
+      "code": "IND-039",
+      "recipe_id": 789,
+      "name": "Tomato Pepper Rasam (Tamarind, Black Pepper & Cumin Digestive Broth)",
+      "ingredients": 6,
+      "steps": 4
+    },
+    {
+      "code": "IND-040",
+      "recipe_id": 790,
+      "name": "Thayir Sadam (Tempered Probiotic Yogurt Rice with Pomegranate)",
+      "ingredients": 5,
+      "steps": 3
+    },
+    {
+      "code": "IND-041",
+      "recipe_id": 791,
+      "name": "Hyderabadi Kacchi Gosht Dum Biryani (Raw-Marinated Mutton & Basmati Pilaf)",
+      "ingredients": 9,
+      "steps": 4
+    },
+    {
+      "code": "IND-042",
+      "recipe_id": 792,
+      "name": "Pesarattu (Whole Green Mung Bean & Ginger Savory Crepe)",
+      "ingredients": 5,
+      "steps": 3
+    },
+    {
+      "code": "IND-043",
+      "recipe_id": 793,
+      "name": "Gutti Vankaya Kura (Roasted Peanut, Sesame & Coconut Stuffed Baby Brinjals)",
+      "ingredients": 5,
+      "steps": 4
+    },
+    {
+      "code": "IND-044",
+      "recipe_id": 794,
+      "name": "Gongura Pachadi (Tangy Red Sorrel Leaves & Roasted Chilli Chutney)",
+      "ingredients": 4,
+      "steps": 4
+    },
+    {
+      "code": "IND-045",
+      "recipe_id": 795,
+      "name": "Coorg Pandi Curry (Kodava Dark Roasted Spice & Kachampuli Pork Curry)",
+      "ingredients": 4,
+      "steps": 6
+    },
+    {
+      "code": "IND-046",
+      "recipe_id": 796,
+      "name": "Neer Dosa (Feather-Light Unfermented Water-Rice Lacy Crepes)",
+      "ingredients": 4,
+      "steps": 3
+    },
+    {
+      "code": "IND-047",
+      "recipe_id": 797,
+      "name": "Mangalorean Fish Gassi (Byadagi Chilli, Coconut & Tamarind Coastal Curry)",
+      "ingredients": 5,
+      "steps": 4
+    },
+    {
+      "code": "IND-048",
+      "recipe_id": 798,
+      "name": "Chitranna (Turmeric, Lemon & Peanut Tempered Rice)",
+      "ingredients": 4,
+      "steps": 4
+    },
+    {
+      "code": "IND-049",
+      "recipe_id": 799,
+      "name": "French Beans Poriyal (Mustard-Tempered Steamed Green Beans with Coconut)",
+      "ingredients": 4,
+      "steps": 4
+    },
+    {
+      "code": "IND-050",
+      "recipe_id": 800,
+      "name": "South Indian Filter Kaapi (Brass-Percolated Chicory Coffee with Frothed Milk)",
+      "ingredients": 3,
+      "steps": 3
+    },
+    {
+      "code": "IND-051",
+      "recipe_id": 801,
+      "name": "Shorshe Ilish (Hilsa Fish Steamed in Pungent Mustard-Poppy Seed Emulsion)",
+      "ingredients": 4,
+      "steps": 4
+    },
+    {
+      "code": "IND-052",
+      "recipe_id": 802,
+      "name": "Machher Jhol (Light Cumin-Ginger Rohu Fish & Potato Stew)",
+      "ingredients": 4,
+      "steps": 4
+    },
+    {
+      "code": "IND-053",
+      "recipe_id": 803,
+      "name": "Kosha Mangsho (Slow-Caramelized Bengali Goat Curry)",
+      "ingredients": 5,
+      "steps": 4
+    },
+    {
+      "code": "IND-054",
+      "recipe_id": 804,
+      "name": "Shukto (Bittersweet Mixed Vegetable Medley in Mustard-Poppy Milk Sauce)",
+      "ingredients": 5,
+      "steps": 4
+    },
+    {
+      "code": "IND-055",
+      "recipe_id": 805,
+      "name": "Narkel Diye Cholar Dal (Coconut & Raisin Spiced Bengal Gram Lentils)",
+      "ingredients": 5,
+      "steps": 4
+    },
+    {
+      "code": "IND-056",
+      "recipe_id": 806,
+      "name": "Luchi and Niramish Aloor Dum (Puffed White-Flour Bread & Satvik Spiced Potatoes)",
+      "ingredients": 7,
+      "steps": 3
+    },
+    {
+      "code": "IND-057",
+      "recipe_id": 807,
+      "name": "Aloo Posto (Potatoes Simmered in Nutty White Poppy Seed Paste)",
+      "ingredients": 4,
+      "steps": 4
+    },
+    {
+      "code": "IND-058",
+      "recipe_id": 808,
+      "name": "Begun Bhaja (Mustard-Oil Pan-Fried Spiced Aubergine Discs)",
+      "ingredients": 3,
+      "steps": 3
+    },
+    {
+      "code": "IND-059",
+      "recipe_id": 809,
+      "name": "Mishti Doi (Caramelized Red Fermented Sweet Yogurt)",
+      "ingredients": 4,
+      "steps": 3
+    },
+    {
+      "code": "IND-060",
+      "recipe_id": 810,
+      "name": "Odia Dalma (Pigeon Pea & Root Vegetable Stew with Roasted Cumin-Chilli)",
+      "ingredients": 5,
+      "steps": 4
+    },
+    {
+      "code": "IND-061",
+      "recipe_id": 811,
+      "name": "Dahi Pakhala Bhata (Overnight Fermented Probiotic Rice in Tempered Water)",
+      "ingredients": 4,
+      "steps": 3
+    },
+    {
+      "code": "IND-062",
+      "recipe_id": 812,
+      "name": "Chhena Poda (Caramelized Baked Cottage Cheese & Cardamom Cake)",
+      "ingredients": 4,
+      "steps": 3
+    },
+    {
+      "code": "IND-063",
+      "recipe_id": 813,
+      "name": "Litti Chokha (Roasted Gram-Stuffed Whole Wheat Balls with Smoked Eggplant-Potato Mash)",
+      "ingredients": 12,
+      "steps": 5
+    },
+    {
+      "code": "IND-064",
+      "recipe_id": 814,
+      "name": "Sattu Paratha (Roasted Chickpea Flour Stuffed Flatbread)",
+      "ingredients": 3,
+      "steps": 3
+    },
+    {
+      "code": "IND-065",
+      "recipe_id": 815,
+      "name": "Khajuria Thekua (Crisp Whole-Wheat, Jaggery & Fennel Festive Biscuit)",
+      "ingredients": 4,
+      "steps": 2
+    },
+    {
+      "code": "IND-066",
+      "recipe_id": 816,
+      "name": "Jharkhandi Dhuska (Puffed Savory Rice & Chana Dal Fried Bread)",
+      "ingredients": 2,
+      "steps": 2
+    },
+    {
+      "code": "IND-067",
+      "recipe_id": 817,
+      "name": "Bilahi-Thekera Masor Tenga (Assamese Tangy Tomato & Dried Mangosteen Fish Stew)",
+      "ingredients": 5,
+      "steps": 5
+    },
+    {
+      "code": "IND-068",
+      "recipe_id": 818,
+      "name": "Amitar Khar (Assamese Alkaline Raw Papaya & Pulse Starter)",
+      "ingredients": 3,
+      "steps": 4
+    },
+    {
+      "code": "IND-069",
+      "recipe_id": 819,
+      "name": "Aloo Pitika (Assamese Raw Mustard Oil & Bhoot Jolokia Potato Mash)",
+      "ingredients": 4,
+      "steps": 2
+    },
+    {
+      "code": "IND-070",
+      "recipe_id": 820,
+      "name": "Manipuri Eromba (Steamed Vegetables & Fermented Fish Umami Mash)",
+      "ingredients": 5,
+      "steps": 3
+    },
+    {
+      "code": "IND-071",
+      "recipe_id": 821,
+      "name": "Kangshoi (Oil-Free Seasonal Greens, Root & Dried Fish Broth)",
+      "ingredients": 4,
+      "steps": 3
+    },
+    {
+      "code": "IND-072",
+      "recipe_id": 822,
+      "name": "Khasi Jadoh (Pork-Stock & Black Sesame Red Hill Rice Pilaf)",
+      "ingredients": 5,
+      "steps": 4
+    },
+    {
+      "code": "IND-073",
+      "recipe_id": 823,
+      "name": "Mizo Bai (Steamed Seasonal Vegetables with Fermented Bamboo Shoot & Soda)",
+      "ingredients": 4,
+      "steps": 3
+    },
+    {
+      "code": "IND-074",
+      "recipe_id": 824,
+      "name": "Sikkimese Vegetable Thukpa (Himalayan Wheat Noodle & Ginger-Garlic Broth)",
+      "ingredients": 3,
+      "steps": 4
+    },
+    {
+      "code": "IND-075",
+      "recipe_id": 825,
+      "name": "Chhurpi Ningro Curry (Fiddlehead Ferns & Soft Fermented Yak/Cow Cheese)",
+      "ingredients": 4,
+      "steps": 4
+    },
+    {
+      "code": "IND-076",
+      "recipe_id": 826,
+      "name": "Puneri / Kolhapuri Misal Pav (Sprouted Moth Bean Curry with Farsan & Bread Rolls)",
+      "ingredients": 7,
+      "steps": 3
+    },
+    {
+      "code": "IND-077",
+      "recipe_id": 827,
+      "name": "Puran Poli (Sweet Chana Dal, Jaggery & Nutmeg Stuffed Flatbread)",
+      "ingredients": 6,
+      "steps": 4
+    },
+    {
+      "code": "IND-078",
+      "recipe_id": 828,
+      "name": "Sabudana Khichdi (Soaked Tapioca Pearls with Roasted Peanuts & Cumin)",
+      "ingredients": 3,
+      "steps": 4
+    },
+    {
+      "code": "IND-079",
+      "recipe_id": 829,
+      "name": "Bhajaniche Thalipeeth (Five-Grain Roasted Multigrain Savory Flatbread)",
+      "ingredients": 3,
+      "steps": 3
+    },
+    {
+      "code": "IND-080",
+      "recipe_id": 830,
+      "name": "Mumbai Batata Vada Pav (Garlic-Chilli Spiced Potato Fritter in Soft Bread Roll)",
+      "ingredients": 6,
+      "steps": 3
+    },
+    {
+      "code": "IND-081",
+      "recipe_id": 831,
+      "name": "Bharli Vangi (Roasted Peanut, Coconut & Goda Masala Stuffed Baby Eggplants)",
+      "ingredients": 4,
+      "steps": 3
+    },
+    {
+      "code": "IND-082",
+      "recipe_id": 832,
+      "name": "Jowar Bhakri with Pitla-Zunka (Sorghum Flatbread & Spiced Chickpea Flour Scramble)",
+      "ingredients": 4,
+      "steps": 3
+    },
+    {
+      "code": "IND-083",
+      "recipe_id": 833,
+      "name": "Konkani Solkadhi (Kokum Berry & Coconut Milk Digestive Cooler)",
+      "ingredients": 4,
+      "steps": 3
+    },
+    {
+      "code": "IND-084",
+      "recipe_id": 834,
+      "name": "Khaman Dhokla (Steamed Spongy Gram Flour Cake with Sweet-Tangy Tempering)",
+      "ingredients": 5,
+      "steps": 3
+    },
+    {
+      "code": "IND-085",
+      "recipe_id": 835,
+      "name": "Methi Thepla (Fenugreek & Yogurt Spiced Whole-Wheat Travel Flatbread)",
+      "ingredients": 5,
+      "steps": 2
+    },
+    {
+      "code": "IND-086",
+      "recipe_id": 836,
+      "name": "Surti Undhiyu (Winter Root Vegetables & Fenugreek Dumplings Casserole)",
+      "ingredients": 9,
+      "steps": 3
+    },
+    {
+      "code": "IND-087",
+      "recipe_id": 837,
+      "name": "Gujarati Kadhi (Silky Sweet-Sour Buttermilk & Ginger-Cinnamon Curry)",
+      "ingredients": 4,
+      "steps": 3
+    },
+    {
+      "code": "IND-088",
+      "recipe_id": 838,
+      "name": "Khandvi (Rolled Silky Gram Flour & Buttermilk Pinwheel Crepes)",
+      "ingredients": 3,
+      "steps": 4
+    },
+    {
+      "code": "IND-089",
+      "recipe_id": 839,
+      "name": "Dudhi Handvo (Baked Fermented Rice-Lentil & Bottle Gourd Savory Cake)",
+      "ingredients": 2,
+      "steps": 4
+    },
+    {
+      "code": "IND-090",
+      "recipe_id": 840,
+      "name": "Goan Xitti Kodi (Tangy Coconut, Kashmiri Chilli & Tirphal Fish Curry)",
+      "ingredients": 4,
+      "steps": 4
+    },
+    {
+      "code": "IND-091",
+      "recipe_id": 841,
+      "name": "Goan Pork Vindaloo (Toddy Vinegar, Garlic & Kashmiri Chilli Braise)",
+      "ingredients": 7,
+      "steps": 4
+    },
+    {
+      "code": "IND-092",
+      "recipe_id": 842,
+      "name": "Goan Chicken Xacuti (Roasted Coconut, Poppy Seed & 14-Spice Curry)",
+      "ingredients": 5,
+      "steps": 3
+    },
+    {
+      "code": "IND-093",
+      "recipe_id": 843,
+      "name": "Malwa Dal Bafla (Boiled & Baked Spiced Wheat Dumplings with Panchmel Dal)",
+      "ingredients": 5,
+      "steps": 4
+    },
+    {
+      "code": "IND-094",
+      "recipe_id": 844,
+      "name": "Indori Bhutte ka Kees (Spiced Grated Fresh Sweet Corn & Milk Mash)",
+      "ingredients": 4,
+      "steps": 4
+    },
+    {
+      "code": "IND-095",
+      "recipe_id": 845,
+      "name": "Chhattisgarhi Chila with Roasted Tamatar Chutney (Savory Rice Flour Crepe)",
+      "ingredients": 7,
+      "steps": 3
+    },
+    {
+      "code": "IND-096",
+      "recipe_id": 846,
+      "name": "Chhattisgarhi Fara (Steamed Rice-Flour Dumplings Tempered with Sesame & Curry Leaves)",
+      "ingredients": 3,
+      "steps": 3
+    },
+    {
+      "code": "IND-097",
+      "recipe_id": 847,
+      "name": "Punjabi Anda Bhurji (Spiced Onion-Tomato-Ginger Scrambled Eggs)",
+      "ingredients": 4,
+      "steps": 4
+    },
+    {
+      "code": "IND-098",
+      "recipe_id": 848,
+      "name": "Dhaba-Style Anda Masala (Pan-Seared Boiled Eggs in Roasted Onion-Tomato Gravy)",
+      "ingredients": 6,
+      "steps": 4
+    },
+    {
+      "code": "IND-099",
+      "recipe_id": 849,
+      "name": "Punjabi Matka Lassi (Hand-Churned Probiotic Yogurt & Malai Drink)",
+      "ingredients": 8,
+      "steps": 3
+    },
+    {
+      "code": "IND-100",
+      "recipe_id": 850,
+      "name": "Aam Panna (Char-Roasted Raw Green Mango, Roasted Cumin & Mint Cooler)",
+      "ingredients": 5,
+      "steps": 3
+    }
+  ],
+  "failed": []
+}

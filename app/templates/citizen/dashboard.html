@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}Citizen Dashboard – NutriCircle{% endblock %}
+{% block content %}
+<section class="dashboard-header"><div><p class="eyebrow">Citizen dashboard</p><h1>Hello, {{ session.full_name }}</h1></div><img class="title-image" src="{{ url_for('static', filename='images/balanced-meal.svg') }}" alt="Healthy balanced meal"></section>
+<section class="dashboard-grid">
+    <a class="dashboard-card" href="{{ url_for('awareness') }}"><span class="stat-icon green"><i data-lucide="heart-pulse"></i></span><h2>Nutrition awareness</h2><p>Learn practical balanced-eating basics.</p></a>
+    <a class="dashboard-card" href="{{ url_for('food.food_list') }}"><span class="stat-icon coral"><i data-lucide="apple"></i></span><h2>Foods & recipes</h2><p>Search all foods, complete recipes and complete meals.</p></a>
+    <a class="dashboard-card" href="{{ url_for('quiz.quiz') }}"><span class="stat-icon blue"><i data-lucide="clipboard-check"></i></span><h2>Nutrition quiz</h2><p>Understand your current eating habits.</p></a>
+    <a class="dashboard-card" href="{{ url_for('quiz.results') }}"><span class="stat-icon orange"><i data-lucide="chart-pie"></i></span><h2>Quiz analysis</h2><p>View charts, habits and improvement areas.</p></a>
+    <a class="dashboard-card" href="{{ url_for('tracker.tracker') }}"><span class="stat-icon teal"><i data-lucide="calendar-days"></i></span><h2>Daily food tracker</h2><p>Record daily meals and healthy variety.</p></a>
+</section>
+<section class="section profile-preferences">
+    <div class="section-heading"><p class="eyebrow">Meal planning profile</p><h2>Dietary preference</h2><p>Change this at any time; saved meal plans remain unchanged.</p></div>
+    <form class="filter-bar" method="post" action="{{ url_for('user.update_food_preferences') }}">
+        <select name="dietary_preference" required>
+            {% for preference in ['Vegetarian','Eggetarian','Non-Vegetarian'] %}
+            <option value="{{ preference }}" {% if food_preferences and food_preferences.dietary_preference == preference %}selected{% endif %}>{{ preference }}</option>
+            {% endfor %}
+        </select>
+        <button class="button small" type="submit">Update preference</button>
+    </form>
+</section>
+<section class="band compact"><div><h2>Build food variety</h2></div><p>Add different fruits, vegetables, grains and protein sources across your week.</p></section>
+{% if quiz_analytics.latest %}
+<section class="section dashboard-analysis">
+    <div class="section-heading"><p class="eyebrow">Private to your account</p><h2>My Nutrition and Eating Habit Analysis</h2><p>Habit answers are self-reported reflections, not diagnoses or graded results.</p></div>
+    <div class="dashboard-analysis-grid">
+        <article class="dashboard-card"><span class="category-pill">Latest knowledge score</span><strong class="dashboard-score">{{ quiz_analytics.latest.score_percent if quiz_analytics.latest.score_percent is not none else '—' }}{% if quiz_analytics.latest.score_percent is not none %}%{% endif %}</strong><p>{{ quiz_analytics.latest.attempted_at }} · {{ quiz_analytics.latest.difficulty }}</p></article>
+        <article class="dashboard-card"><span class="category-pill">Quiz history</span><strong class="dashboard-score">{{ quiz_analytics.attempts|length }}</strong><p>Saved attempts and your own responses</p></article>
+        <article class="dashboard-card"><span class="category-pill">Food preference</span><strong class="dashboard-score">{{ meal_plan.dietary_preference if meal_plan else 'Not set' }}</strong><p>Preference used for your latest saved meal plan</p></article>
+    </div>
+    <div class="quiz-score-history" aria-label="Recent nutrition knowledge scores">
+        {% for attempt in quiz_analytics.attempts|reverse %}
+        <div class="quiz-score-bar"><span>{{ attempt.attempted_at.strftime('%d %b') if attempt.attempted_at.strftime is defined else attempt.attempted_at }}</span><div><i style="width:{{ attempt.score_percent or 0 }}%"></i></div><strong>{{ attempt.score_percent if attempt.score_percent is not none else '—' }}{% if attempt.score_percent is not none %}%{% endif %}</strong></div>
+        {% endfor %}
+    </div>
+    {% if quiz_analytics.latest_profile %}
+    <div class="quiz-habit-summary">
+        <h3>Latest self-reported food habits and preferences</h3>
+        {% for item in quiz_analytics.latest_profile %}
+        <p><span>{{ item.question }}</span><strong>{{ item.answer }}</strong></p>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% if quiz_analytics.changes %}
+    <div class="quiz-habit-summary">
+        <h3>Changes across repeated questions</h3>
+        {% for item in quiz_analytics.changes %}
+        <p><span>{{ item.question }}</span><strong>{{ item.earlier }} → {{ item.latest }}</strong></p>
+        {% endfor %}
+    </div>
+    {% endif %}
+</section>
+{% endif %}
+{% if meal_plan %}
+<section class="section">
+    <div class="section-heading"><p class="eyebrow">{{ meal_plan.dietary_preference }} · saved {{ meal_plan.created_at }}</p><h2>Your latest seven-day meal plan</h2><p>Suggestions use text-based allergy and dislike filtering. Verify complete ingredients and cross-contact risks for any allergy.</p></div>
+    <div class="meal-plan-grid">
+        {% for day in meal_plan.days %}
+        <article class="meal-plan-card"><h3>{{ day.day }}</h3>
+            {% for slot, label in [('early_morning','Early morning'),('breakfast','Breakfast'),('mid_morning','Mid-morning'),('lunch','Lunch'),('evening_snack','Evening snack'),('dinner','Dinner')] %}
+                {% set meal = day.get(slot) %}
+                {% if meal %}<div><span>{{ label }}</span>{% if meal.recipe_id %}<a href="{{ url_for('recipe.recipe_detail', recipe_id=meal.recipe_id) }}">{{ meal.plan_meal_name or meal.recipe_name }}</a>{% else %}<strong>{{ meal.plan_meal_name or meal.recipe_name }}</strong>{% endif %}</div>{% endif %}
+            {% endfor %}
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

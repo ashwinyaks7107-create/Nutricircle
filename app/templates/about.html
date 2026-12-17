@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}About – NutriCircle{% endblock %}
+{% block content %}
+<section class="page-header"><div><p class="eyebrow">About the project</p><h1>Nutrition awareness for everyday life</h1></div><img class="title-image" src="{{ url_for('static', filename='images/fruit-basket.svg') }}" alt="Fruit basket"></section>
+<section class="content-layout">
+    <article class="content-card"><h2>Our aim</h2><p>NutriCircle helps citizens understand food groups, nutrients, meal variety, hydration and food safety through a simple digital platform.</p></article>
+    <article class="content-card"><h2>Data scope</h2><p>The food catalog uses an educational workbook containing 188 approximate food records. Vitamin and mineral entries are qualitative because exact values are not included.</p></article>
+    <article class="content-card"><h2>Important guidance</h2><p>This application does not diagnose conditions or replace advice from a qualified healthcare or nutrition professional. Individual dietary needs vary.</p></article>
+</section>
+{% endblock %}

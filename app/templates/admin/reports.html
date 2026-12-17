@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Reports – NutriCircle{% endblock %}
+{% block content %}
+<section class="page-header"><div><p class="eyebrow">Awareness statistics</p><h1>Reports</h1></div><img class="title-image" src="{{ url_for('static', filename='images/nutrition-quiz.svg') }}" alt="Nutrition reports"></section>
+<section class="report-grid"><article class="table-panel"><h2>Food categories</h2><table><thead><tr><th>Category</th><th>Foods</th></tr></thead><tbody>{% for row in category_counts %}<tr><td>{{ row.category }}</td><td>{{ row.count }}</td></tr>{% endfor %}</tbody></table></article><article class="table-panel"><h2>Recent quiz attempts</h2><table><thead><tr><th>User</th><th>Quiz</th><th>Knowledge score</th><th>Date</th></tr></thead><tbody>{% for attempt in attempts %}<tr><td>{{ attempt.full_name }}</td><td>{{ 'Household' if attempt.quiz_type == 'household' else 'Personal' }} · {{ attempt.role_name or 'Account' }}</td><td>{{ attempt.score_percent ~ '%' if attempt.score_percent is not none else 'No knowledge answers' }}</td><td>{{ attempt.attempted_at }}</td></tr>{% endfor %}</tbody></table></article></section>
+{% endblock %}

@@ -1,0 +1,802 @@
+[
+  {
+    "id": "IND-001",
+    "name": "Aloo Paratha",
+    "zone": "North India",
+    "category": "Breakfast",
+    "diet": "Vegetarian",
+    "kcal": 312
+  },
+  {
+    "id": "IND-002",
+    "name": "Chole Bhature",
+    "zone": "North India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 548
+  },
+  {
+    "id": "IND-003",
+    "name": "Bedmi Poori with Aloo Sabzi",
+    "zone": "North India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegan",
+    "kcal": 435
+  },
+  {
+    "id": "IND-004",
+    "name": "Poha (Kanda Batata Style)",
+    "zone": "North India",
+    "category": "Breakfast",
+    "diet": "Vegan",
+    "kcal": 258
+  },
+  {
+    "id": "IND-005",
+    "name": "Moong Dal Chilla",
+    "zone": "North India",
+    "category": "Breakfast",
+    "diet": "Vegan",
+    "kcal": 194
+  },
+  {
+    "id": "IND-006",
+    "name": "Dal Makhani (Traditional)",
+    "zone": "North India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 376
+  },
+  {
+    "id": "IND-007",
+    "name": "Rajma Chawal (Jammu Style)",
+    "zone": "North India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegan",
+    "kcal": 412
+  },
+  {
+    "id": "IND-008",
+    "name": "Palak Paneer",
+    "zone": "North India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 298
+  },
+  {
+    "id": "IND-009",
+    "name": "Sarson ka Saag",
+    "zone": "North India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 215
+  },
+  {
+    "id": "IND-010",
+    "name": "Makki di Roti",
+    "zone": "North India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegan",
+    "kcal": 168
+  },
+  {
+    "id": "IND-011",
+    "name": "Kadhi Pakora (Punjabi)",
+    "zone": "North India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 324
+  },
+  {
+    "id": "IND-012",
+    "name": "Baingan Bharta",
+    "zone": "North India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegan",
+    "kcal": 156
+  },
+  {
+    "id": "IND-013",
+    "name": "Dal Baati Churma",
+    "zone": "North India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 685
+  },
+  {
+    "id": "IND-014",
+    "name": "Gatte ki Sabzi",
+    "zone": "North India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 289
+  },
+  {
+    "id": "IND-015",
+    "name": "Rogan Josh (Kashmiri Wazwan)",
+    "zone": "North India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 250
+  },
+  {
+    "id": "IND-016",
+    "name": "Dum Aloo (Kashmiri)",
+    "zone": "North India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 274
+  },
+  {
+    "id": "IND-017",
+    "name": "Yakhni (Kashmiri Lamb Yogurt Stew)",
+    "zone": "North India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 250
+  },
+  {
+    "id": "IND-018",
+    "name": "Chana Madra (Himachali Dham)",
+    "zone": "North India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 318
+  },
+  {
+    "id": "IND-019",
+    "name": "Siddu (Steamed Stuffed Wheat Bun)",
+    "zone": "North India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 342
+  },
+  {
+    "id": "IND-020",
+    "name": "Kafuli (Garhwali Spinach-Fenugreek Stew)",
+    "zone": "North India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegan",
+    "kcal": 142
+  },
+  {
+    "id": "IND-021",
+    "name": "Aloo ke Gutke",
+    "zone": "North India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegan",
+    "kcal": 218
+  },
+  {
+    "id": "IND-022",
+    "name": "Butter Chicken (Murgh Makhani)",
+    "zone": "North India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 250
+  },
+  {
+    "id": "IND-023",
+    "name": "Tandoori Chicken (Chargrilled)",
+    "zone": "North India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 250
+  },
+  {
+    "id": "IND-024",
+    "name": "Awadhi Mutton Biryani (Kacchi/Pakki)",
+    "zone": "North India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 250
+  },
+  {
+    "id": "IND-025",
+    "name": "Masala Chai (Traditional Spiced Milk Tea)",
+    "zone": "North India",
+    "category": "Beverage",
+    "diet": "Vegetarian",
+    "kcal": 96
+  },
+  {
+    "id": "IND-026",
+    "name": "Masala Dosa (Fermented Rice-Lentil Crepe)",
+    "zone": "South India",
+    "category": "Breakfast",
+    "diet": "Vegan",
+    "kcal": 345
+  },
+  {
+    "id": "IND-027",
+    "name": "Idli with Sambar (Steamed Rice Cakes)",
+    "zone": "South India",
+    "category": "Breakfast",
+    "diet": "Vegan",
+    "kcal": 264
+  },
+  {
+    "id": "IND-028",
+    "name": "Medu Vada (Savory Black Gram Fritters)",
+    "zone": "South India",
+    "category": "Snack",
+    "diet": "Vegan",
+    "kcal": 278
+  },
+  {
+    "id": "IND-029",
+    "name": "Ven Pongal (Ghee-Tempered Rice & Moong)",
+    "zone": "South India",
+    "category": "Breakfast",
+    "diet": "Vegetarian",
+    "kcal": 352
+  },
+  {
+    "id": "IND-030",
+    "name": "Rava Upma (Roasted Semolina Pilaf)",
+    "zone": "South India",
+    "category": "Breakfast",
+    "diet": "Vegan",
+    "kcal": 246
+  },
+  {
+    "id": "IND-031",
+    "name": "Bisi Bele Bath (Spiced Lentil-Rice Hotpot)",
+    "zone": "South India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 388
+  },
+  {
+    "id": "IND-032",
+    "name": "Ragi Mudde (Steamed Finger Millet Balls)",
+    "zone": "South India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegan",
+    "kcal": 236
+  },
+  {
+    "id": "IND-033",
+    "name": "Avial (Mixed Vegetables in Coconut-Curd)",
+    "zone": "South India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 198
+  },
+  {
+    "id": "IND-034",
+    "name": "Appam with Vegetable Stew (Ishtu)",
+    "zone": "South India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegan",
+    "kcal": 334
+  },
+  {
+    "id": "IND-035",
+    "name": "Kerala Meen Moilee (Coconut Fish Stew)",
+    "zone": "South India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 250
+  },
+  {
+    "id": "IND-036",
+    "name": "Malabar Parotta (Layered Flaky Griddle Flatbread)",
+    "zone": "South India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 382
+  },
+  {
+    "id": "IND-037",
+    "name": "Puttu and Kadala Curry (Steamed Rice-Coconut Cylinders with Black Chickpea Curry)",
+    "zone": "South India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegan",
+    "kcal": 418
+  },
+  {
+    "id": "IND-038",
+    "name": "Chettinad Chicken Curry (Roasted Spice & Coconut Pepper Chicken)",
+    "zone": "South India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 250
+  },
+  {
+    "id": "IND-039",
+    "name": "Tomato Pepper Rasam (Tamarind, Black Pepper & Cumin Digestive Broth)",
+    "zone": "South India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegan",
+    "kcal": 78
+  },
+  {
+    "id": "IND-040",
+    "name": "Thayir Sadam (Tempered Probiotic Yogurt Rice with Pomegranate)",
+    "zone": "South India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 268
+  },
+  {
+    "id": "IND-041",
+    "name": "Hyderabadi Kacchi Gosht Dum Biryani (Raw-Marinated Mutton & Basmati Pilaf)",
+    "zone": "South India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 250
+  },
+  {
+    "id": "IND-042",
+    "name": "Pesarattu (Whole Green Mung Bean & Ginger Savory Crepe)",
+    "zone": "South India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegan",
+    "kcal": 214
+  },
+  {
+    "id": "IND-043",
+    "name": "Gutti Vankaya Kura (Roasted Peanut, Sesame & Coconut Stuffed Baby Brinjals)",
+    "zone": "South India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegan",
+    "kcal": 242
+  },
+  {
+    "id": "IND-044",
+    "name": "Gongura Pachadi (Tangy Red Sorrel Leaves & Roasted Chilli Chutney)",
+    "zone": "South India",
+    "category": "Snack",
+    "diet": "Vegan",
+    "kcal": 112
+  },
+  {
+    "id": "IND-045",
+    "name": "Coorg Pandi Curry (Kodava Dark Roasted Spice & Kachampuli Pork Curry)",
+    "zone": "South India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 250
+  },
+  {
+    "id": "IND-046",
+    "name": "Neer Dosa (Feather-Light Unfermented Water-Rice Lacy Crepes)",
+    "zone": "South India",
+    "category": "Breakfast",
+    "diet": "Vegan",
+    "kcal": 192
+  },
+  {
+    "id": "IND-047",
+    "name": "Mangalorean Fish Gassi (Byadagi Chilli, Coconut & Tamarind Coastal Curry)",
+    "zone": "South India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 250
+  },
+  {
+    "id": "IND-048",
+    "name": "Chitranna (Turmeric, Lemon & Peanut Tempered Rice)",
+    "zone": "South India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegan",
+    "kcal": 286
+  },
+  {
+    "id": "IND-049",
+    "name": "French Beans Poriyal (Mustard-Tempered Steamed Green Beans with Coconut)",
+    "zone": "South India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegan",
+    "kcal": 124
+  },
+  {
+    "id": "IND-050",
+    "name": "South Indian Filter Kaapi (Brass-Percolated Chicory Coffee with Frothed Milk)",
+    "zone": "South India",
+    "category": "Beverage",
+    "diet": "Vegetarian",
+    "kcal": 108
+  },
+  {
+    "id": "IND-051",
+    "name": "Shorshe Ilish (Hilsa Fish Steamed in Pungent Mustard-Poppy Seed Emulsion)",
+    "zone": "East / Northeast India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 250
+  },
+  {
+    "id": "IND-052",
+    "name": "Machher Jhol (Light Cumin-Ginger Rohu Fish & Potato Stew)",
+    "zone": "East / Northeast India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 250
+  },
+  {
+    "id": "IND-053",
+    "name": "Kosha Mangsho (Slow-Caramelized Bengali Goat Curry)",
+    "zone": "East / Northeast India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 250
+  },
+  {
+    "id": "IND-054",
+    "name": "Shukto (Bittersweet Mixed Vegetable Medley in Mustard-Poppy Milk Sauce)",
+    "zone": "East / Northeast India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 184
+  },
+  {
+    "id": "IND-055",
+    "name": "Narkel Diye Cholar Dal (Coconut & Raisin Spiced Bengal Gram Lentils)",
+    "zone": "East / Northeast India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 276
+  },
+  {
+    "id": "IND-056",
+    "name": "Luchi and Niramish Aloor Dum (Puffed White-Flour Bread & Satvik Spiced Potatoes)",
+    "zone": "East / Northeast India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 492
+  },
+  {
+    "id": "IND-057",
+    "name": "Aloo Posto (Potatoes Simmered in Nutty White Poppy Seed Paste)",
+    "zone": "East / Northeast India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegan",
+    "kcal": 264
+  },
+  {
+    "id": "IND-058",
+    "name": "Begun Bhaja (Mustard-Oil Pan-Fried Spiced Aubergine Discs)",
+    "zone": "East / Northeast India",
+    "category": "Snack",
+    "diet": "Vegan",
+    "kcal": 148
+  },
+  {
+    "id": "IND-059",
+    "name": "Mishti Doi (Caramelized Red Fermented Sweet Yogurt)",
+    "zone": "East / Northeast India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 218
+  },
+  {
+    "id": "IND-060",
+    "name": "Odia Dalma (Pigeon Pea & Root Vegetable Stew with Roasted Cumin-Chilli)",
+    "zone": "East / Northeast India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegan",
+    "kcal": 248
+  },
+  {
+    "id": "IND-061",
+    "name": "Dahi Pakhala Bhata (Overnight Fermented Probiotic Rice in Tempered Water)",
+    "zone": "East / Northeast India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegan",
+    "kcal": 224
+  },
+  {
+    "id": "IND-062",
+    "name": "Chhena Poda (Caramelized Baked Cottage Cheese & Cardamom Cake)",
+    "zone": "East / Northeast India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 296
+  },
+  {
+    "id": "IND-063",
+    "name": "Litti Chokha (Roasted Gram-Stuffed Whole Wheat Balls with Smoked Eggplant-Potato Mash)",
+    "zone": "East / Northeast India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegan",
+    "kcal": 418
+  },
+  {
+    "id": "IND-064",
+    "name": "Sattu Paratha (Roasted Chickpea Flour Stuffed Flatbread)",
+    "zone": "East / Northeast India",
+    "category": "Breakfast",
+    "diet": "Vegan",
+    "kcal": 316
+  },
+  {
+    "id": "IND-065",
+    "name": "Khajuria Thekua (Crisp Whole-Wheat, Jaggery & Fennel Festive Biscuit)",
+    "zone": "East / Northeast India",
+    "category": "Snack",
+    "diet": "Vegetarian",
+    "kcal": 245
+  },
+  {
+    "id": "IND-066",
+    "name": "Jharkhandi Dhuska (Puffed Savory Rice & Chana Dal Fried Bread)",
+    "zone": "East / Northeast India",
+    "category": "Snack",
+    "diet": "Vegan",
+    "kcal": 338
+  },
+  {
+    "id": "IND-067",
+    "name": "Bilahi-Thekera Masor Tenga (Assamese Tangy Tomato & Dried Mangosteen Fish Stew)",
+    "zone": "East / Northeast India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 250
+  },
+  {
+    "id": "IND-068",
+    "name": "Amitar Khar (Assamese Alkaline Raw Papaya & Pulse Starter)",
+    "zone": "East / Northeast India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegan",
+    "kcal": 134
+  },
+  {
+    "id": "IND-069",
+    "name": "Aloo Pitika (Assamese Raw Mustard Oil & Bhoot Jolokia Potato Mash)",
+    "zone": "East / Northeast India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegan",
+    "kcal": 162
+  },
+  {
+    "id": "IND-070",
+    "name": "Manipuri Eromba (Steamed Vegetables & Fermented Fish Umami Mash)",
+    "zone": "East / Northeast India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 250
+  },
+  {
+    "id": "IND-071",
+    "name": "Kangshoi (Oil-Free Seasonal Greens, Root & Dried Fish Broth)",
+    "zone": "East / Northeast India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 250
+  },
+  {
+    "id": "IND-072",
+    "name": "Khasi Jadoh (Pork-Stock & Black Sesame Red Hill Rice Pilaf)",
+    "zone": "East / Northeast India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 250
+  },
+  {
+    "id": "IND-073",
+    "name": "Mizo Bai (Steamed Seasonal Vegetables with Fermented Bamboo Shoot & Soda)",
+    "zone": "East / Northeast India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegan",
+    "kcal": 118
+  },
+  {
+    "id": "IND-074",
+    "name": "Sikkimese Vegetable Thukpa (Himalayan Wheat Noodle & Ginger-Garlic Broth)",
+    "zone": "East / Northeast India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegan",
+    "kcal": 274
+  },
+  {
+    "id": "IND-075",
+    "name": "Chhurpi Ningro Curry (Fiddlehead Ferns & Soft Fermented Yak/Cow Cheese)",
+    "zone": "East / Northeast India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 212
+  },
+  {
+    "id": "IND-076",
+    "name": "Puneri / Kolhapuri Misal Pav (Sprouted Moth Bean Curry with Farsan & Bread Rolls)",
+    "zone": "West / Central / Pan-India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegan",
+    "kcal": 446
+  },
+  {
+    "id": "IND-077",
+    "name": "Puran Poli (Sweet Chana Dal, Jaggery & Nutmeg Stuffed Flatbread)",
+    "zone": "West / Central / Pan-India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 368
+  },
+  {
+    "id": "IND-078",
+    "name": "Sabudana Khichdi (Soaked Tapioca Pearls with Roasted Peanuts & Cumin)",
+    "zone": "West / Central / Pan-India",
+    "category": "Snack",
+    "diet": "Vegan",
+    "kcal": 354
+  },
+  {
+    "id": "IND-079",
+    "name": "Bhajaniche Thalipeeth (Five-Grain Roasted Multigrain Savory Flatbread)",
+    "zone": "West / Central / Pan-India",
+    "category": "Snack",
+    "diet": "Vegan",
+    "kcal": 262
+  },
+  {
+    "id": "IND-080",
+    "name": "Mumbai Batata Vada Pav (Garlic-Chilli Spiced Potato Fritter in Soft Bread Roll)",
+    "zone": "West / Central / Pan-India",
+    "category": "Snack",
+    "diet": "Vegan",
+    "kcal": 318
+  },
+  {
+    "id": "IND-081",
+    "name": "Bharli Vangi (Roasted Peanut, Coconut & Goda Masala Stuffed Baby Eggplants)",
+    "zone": "West / Central / Pan-India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegan",
+    "kcal": 238
+  },
+  {
+    "id": "IND-082",
+    "name": "Jowar Bhakri with Pitla-Zunka (Sorghum Flatbread & Spiced Chickpea Flour Scramble)",
+    "zone": "West / Central / Pan-India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegan",
+    "kcal": 314
+  },
+  {
+    "id": "IND-083",
+    "name": "Konkani Solkadhi (Kokum Berry & Coconut Milk Digestive Cooler)",
+    "zone": "West / Central / Pan-India",
+    "category": "Beverage",
+    "diet": "Vegan",
+    "kcal": 84
+  },
+  {
+    "id": "IND-084",
+    "name": "Khaman Dhokla (Steamed Spongy Gram Flour Cake with Sweet-Tangy Tempering)",
+    "zone": "West / Central / Pan-India",
+    "category": "Breakfast",
+    "diet": "Vegan",
+    "kcal": 196
+  },
+  {
+    "id": "IND-085",
+    "name": "Methi Thepla (Fenugreek & Yogurt Spiced Whole-Wheat Travel Flatbread)",
+    "zone": "West / Central / Pan-India",
+    "category": "Breakfast",
+    "diet": "Vegetarian",
+    "kcal": 242
+  },
+  {
+    "id": "IND-086",
+    "name": "Surti Undhiyu (Winter Root Vegetables & Fenugreek Dumplings Casserole)",
+    "zone": "West / Central / Pan-India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegan",
+    "kcal": 348
+  },
+  {
+    "id": "IND-087",
+    "name": "Gujarati Kadhi (Silky Sweet-Sour Buttermilk & Ginger-Cinnamon Curry)",
+    "zone": "West / Central / Pan-India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 154
+  },
+  {
+    "id": "IND-088",
+    "name": "Khandvi (Rolled Silky Gram Flour & Buttermilk Pinwheel Crepes)",
+    "zone": "West / Central / Pan-India",
+    "category": "Snack",
+    "diet": "Vegetarian",
+    "kcal": 182
+  },
+  {
+    "id": "IND-089",
+    "name": "Dudhi Handvo (Baked Fermented Rice-Lentil & Bottle Gourd Savory Cake)",
+    "zone": "West / Central / Pan-India",
+    "category": "Breakfast",
+    "diet": "Vegetarian",
+    "kcal": 278
+  },
+  {
+    "id": "IND-090",
+    "name": "Goan Xitti Kodi (Tangy Coconut, Kashmiri Chilli & Tirphal Fish Curry)",
+    "zone": "West / Central / Pan-India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 250
+  },
+  {
+    "id": "IND-091",
+    "name": "Goan Pork Vindaloo (Toddy Vinegar, Garlic & Kashmiri Chilli Braise)",
+    "zone": "West / Central / Pan-India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 250
+  },
+  {
+    "id": "IND-092",
+    "name": "Goan Chicken Xacuti (Roasted Coconut, Poppy Seed & 14-Spice Curry)",
+    "zone": "West / Central / Pan-India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 250
+  },
+  {
+    "id": "IND-093",
+    "name": "Malwa Dal Bafla (Boiled & Baked Spiced Wheat Dumplings with Panchmel Dal)",
+    "zone": "West / Central / Pan-India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 594
+  },
+  {
+    "id": "IND-094",
+    "name": "Indori Bhutte ka Kees (Spiced Grated Fresh Sweet Corn & Milk Mash)",
+    "zone": "West / Central / Pan-India",
+    "category": "Lunch / Dinner",
+    "diet": "Vegetarian",
+    "kcal": 216
+  },
+  {
+    "id": "IND-095",
+    "name": "Chhattisgarhi Chila with Roasted Tamatar Chutney (Savory Rice Flour Crepe)",
+    "zone": "West / Central / Pan-India",
+    "category": "Snack",
+    "diet": "Vegan",
+    "kcal": 208
+  },
+  {
+    "id": "IND-096",
+    "name": "Chhattisgarhi Fara (Steamed Rice-Flour Dumplings Tempered with Sesame & Curry Leaves)",
+    "zone": "West / Central / Pan-India",
+    "category": "Breakfast",
+    "diet": "Vegan",
+    "kcal": 194
+  },
+  {
+    "id": "IND-097",
+    "name": "Punjabi Anda Bhurji (Spiced Onion-Tomato-Ginger Scrambled Eggs)",
+    "zone": "West / Central / Pan-India",
+    "category": "Breakfast",
+    "diet": "Egg-Based",
+    "kcal": 248
+  },
+  {
+    "id": "IND-098",
+    "name": "Dhaba-Style Anda Masala (Pan-Seared Boiled Eggs in Roasted Onion-Tomato Gravy)",
+    "zone": "West / Central / Pan-India",
+    "category": "Lunch / Dinner",
+    "diet": "Egg-Based",
+    "kcal": 286
+  },
+  {
+    "id": "IND-099",
+    "name": "Punjabi Matka Lassi (Hand-Churned Probiotic Yogurt & Malai Drink)",
+    "zone": "West / Central / Pan-India",
+    "category": "Beverage",
+    "diet": "Vegetarian",
+    "kcal": 184
+  },
+  {
+    "id": "IND-100",
+    "name": "Aam Panna (Char-Roasted Raw Green Mango, Roasted Cumin & Mint Cooler)",
+    "zone": "West / Central / Pan-India",
+    "category": "Beverage",
+    "diet": "Vegan",
+    "kcal": 92
+  }
+]

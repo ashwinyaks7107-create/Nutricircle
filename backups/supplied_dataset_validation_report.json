@@ -1,0 +1,21 @@
+{
+  "database": "nutrition",
+  "supplied": {
+    "foods": 150,
+    "recipes": 60,
+    "ingredients": 812,
+    "steps": 818
+  },
+  "imported": {
+    "foods": 150,
+    "recipes": 60,
+    "ingredients": 812,
+    "steps": 818
+  },
+  "duplicates": {
+    "food_codes": [],
+    "food_names": [],
+    "recipe_codes": [],
+    "recipe_names": []
+  }
+}

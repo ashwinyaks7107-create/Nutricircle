@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block title %}Nutrition and Eating Habit Analysis – NutriCircle{% endblock %}
+{% block content %}
+<section class="page-header">
+    <div><p class="eyebrow">Your learning and habit history</p><h1>Nutrition and eating habit analysis</h1></div>
+    <img class="title-image" src="{{ url_for('static', filename='images/nutrition-quiz.svg') }}" alt="Nutrition quiz results">
+</section>
+{% if latest %}
+{% if latest.total %}
+<section class="analysis-overview">
+    <article class="score-ring" style="--score: {{ latest.percentage }}%">
+        <div><strong>{{ latest.percentage }}%</strong><span>knowledge score</span></div>
+    </article>
+    <article class="analysis-summary">
+        <p class="eyebrow">Nutrition knowledge · {{ latest.difficulty }}</p>
+        <h2>{{ latest.analysis.level }}</h2>
+        <p>{{ latest.score }} of {{ latest.total }} knowledge questions correct. Personal habit answers are not graded. This educational result is not medical advice.</p>
+        <div class="progress-track"><span style="width: {{ latest.percentage }}%"></span></div>
+    </article>
+</section>
+{% endif %}
+
+<section class="habit-grid">
+    <article class="habit-card healthy"><p class="eyebrow">Habit snapshot</p><h2>Reported strengths</h2>{% for habit in latest.analysis.healthy %}<p>• {{ habit }}</p>{% else %}<p>Answer more optional routine questions to see a broader snapshot.</p>{% endfor %}</article>
+    <article class="habit-card unhealthy"><p class="eyebrow">Optional reflection</p><h2>Possible focus areas</h2>{% for habit in latest.analysis.improvement %}<p>• {{ habit }}</p>{% else %}<p>No specific focus was identified from this attempt.</p>{% endfor %}</article>
+</section>
+
+<section class="section">
+    <div class="section-heading"><p class="eyebrow">Your answers</p><h2>Quiz review</h2><p>Habit and preference answers are personal reflections, not right or wrong. Knowledge questions include learning explanations.</p></div>
+    <div class="quiz-review-list">
+        {% for item in latest.review %}
+        <article class="review-card">
+            <h3>{{ item.question }}</h3>
+            <p><strong>Your response:</strong> {{ item.selected }}</p>
+            {% if item.is_knowledge %}
+                {% if item.correct %}<p><strong>Knowledge answer:</strong> {{ item.correct }}</p>{% endif %}
+                {% if item.explanation %}<p>{{ item.explanation }}</p>{% endif %}
+            {% endif %}
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% if meal_plan %}
+<section class="section meal-plan-section">
+    <div class="section-heading">
+        <p class="eyebrow">New saved plan · {{ meal_plan.dietary_preference }}</p>
+        <h2>Your personalized seven-day meal plan</h2>
+        <p>Meals are suggestions from the recipe catalog and use text-based allergy/dislike filtering. Always verify full ingredient labels and cross-contact risks; consult a qualified professional for medical dietary needs.</p>
+    </div>
+    <div class="meal-plan-grid">
+        {% for day in meal_plan.days %}
+        <article class="meal-plan-card"><h3>{{ day.day }}</h3>
+            {% for slot, label in [('early_morning','Early morning'),('breakfast','Breakfast'),('mid_morning','Mid-morning'),('lunch','Lunch'),('evening_snack','Evening snack'),('dinner','Dinner')] %}
+                {% set meal = day.get(slot) %}
+                {% if meal %}
+                <div><span>{{ label }}</span>
+                    {% if meal.recipe_id %}<a href="{{ url_for('recipe.recipe_detail', recipe_id=meal.recipe_id, servings=meal.plan_servings or 4) }}">{{ meal.plan_meal_name or meal.recipe_name }}</a>{% if meal.plan_servings %}<small>{{ meal.plan_servings }} servings</small>{% endif %}
+                    {% else %}<strong>{{ meal.plan_meal_name or meal.recipe_name }}</strong>{% endif %}
+                </div>
+                {% endif %}
+            {% endfor %}
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<section class="record-panel">
+    <h2>Previous quiz attempts</h2>
+    {% for attempt in previous %}
+    <div class="record"><strong>{{ attempt.score_percent if attempt.score_percent is not none else attempt.score }}{% if attempt.score_percent is not none %}%{% else %} / {{ attempt.total_questions }}{% endif %}</strong><span>{{ attempt.attempted_at }} · {{ attempt.role_name or 'Account' }} · {{ attempt.difficulty or 'General' }}</span></div>
+    {% else %}<p class="empty-state">No previous attempts.</p>{% endfor %}
+</section>
+{% endblock %}

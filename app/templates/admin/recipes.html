@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+{% macro step_card(step) -%}
+    <fieldset class="admin-step-card">
+        <legend>Cooking step</legend>
+        <label>Step title<input name="step_title" maxlength="255" value="{{ step.title or '' }}" placeholder="Wash and prepare rice"></label>
+        <label>Instruction<textarea name="step_instruction" rows="3" maxlength="2000" required>{{ step.instruction or '' }}</textarea></label>
+        <label>Ingredients used in this step<textarea name="step_ingredient_use" rows="2" maxlength="2000">{{ step.ingredient_use or '' }}</textarea></label>
+        <div class="recipe-form-grid">
+            <label>Time (minutes)<input name="step_duration" type="number" min="0" max="1440" value="{{ step.duration_minutes if step.duration_minutes is not none else '' }}"></label>
+            <label>Time reliability
+                <select name="step_duration_is_approximate">
+                    <option value="true" {% if not step or step.duration_is_approximate %}selected{% endif %}>Approximate</option>
+                    <option value="false" {% if step and step.duration_is_approximate is defined and not step.duration_is_approximate %}selected{% endif %}>Verified</option>
+                </select>
+            </label>
+            <label>Heat
+                <select name="step_heat_level">
+                    <option value="" {% if not step.heat_level %}selected{% endif %}>Not specified</option>
+                    <option value="Low" {% if step.heat_level == 'Low' %}selected{% endif %}>Low</option>
+                    <option value="Medium" {% if step.heat_level == 'Medium' %}selected{% endif %}>Medium</option>
+                    <option value="High" {% if step.heat_level == 'High' %}selected{% endif %}>High</option>
+                </select>
+            </label>
+            <label>Vessel cover
+                <select name="step_covered">
+                    <option value="" {% if step.covered is none %}selected{% endif %}>Not specified</option>
+                    <option value="true" {% if step.covered == true %}selected{% endif %}>Keep covered</option>
+                    <option value="false" {% if step.covered == false %}selected{% endif %}>Leave uncovered</option>
+                </select>
+            </label>
+            <label>Illustration URL<input name="step_image_url" type="text" value="{{ step.image_url or '' }}" placeholder="/static/images/recipes/vegetarian.svg"></label>
+        </div>
+        <label>Stirring guidance<textarea name="step_stirring_instruction" rows="2" maxlength="2000">{{ step.stirring_instruction or '' }}</textarea></label>
+        <label>Cooking tip<textarea name="step_tip" rows="2" maxlength="2000">{{ step.tip or '' }}</textarea></label>
+        <label>Expected result<textarea name="step_expected_result" rows="2" maxlength="2000">{{ step.expected_result or '' }}</textarea></label>
+        <button class="text-button danger" type="button" data-remove-step>Remove this step</button>
+    </fieldset>
+{%- endmacro %}
+{% macro step_editor(steps) -%}
+<div class="admin-step-list" data-admin-step-list>
+    {% for step in steps or [{}] %}{{ step_card(step) }}{% endfor %}
+</div>
+<button class="button secondary small" type="button" data-add-step>Add another cooking step</button>
+<template data-step-template>{{ step_card({}) }}</template>
+{%- endmacro %}
+
+{% macro recipe_fields(recipe, blank_steps) -%}
+<label>Recipe name<input name="recipe_name" maxlength="120" value="{{ recipe.recipe_name if recipe else '' }}" required></label>
+<label>Short description<textarea name="description" rows="2" maxlength="2000">{{ recipe.description or '' if recipe else '' }}</textarea></label>
+<div class="recipe-form-grid">
+    <label>Cuisine type<input name="cuisine_type" maxlength="100" value="{{ recipe.cuisine_type or '' if recipe else '' }}" placeholder="South Indian"></label>
+    <label>Recipe collection/category<input name="category" maxlength="100" value="{{ recipe.category or 'General' if recipe else 'General' }}"></label>
+    <label>Meal category
+        <select name="meal_category" required>
+            <option value="" {% if not recipe or not recipe.meal_category %}selected{% endif %}>Choose a meal category</option>
+            {% for option in ['Breakfast', 'Lunch', 'Dinner', 'Snacks', 'Drinks', 'Other'] %}
+            <option value="{{ option }}" {% if recipe and recipe.meal_category == option %}selected{% endif %}>{{ option }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>Food type
+        <select name="food_type" required>
+            <option value="" {% if not recipe or not recipe.food_type %}selected{% endif %}>Choose solid or liquid</option>
+            {% for option in ['Solid', 'Liquid'] %}
+            <option value="{{ option }}" {% if recipe and recipe.food_type == option %}selected{% endif %}>{{ option }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>Dietary category
+        {% set diet = recipe.dietary_category if recipe and recipe.dietary_category else '' %}
+        <select name="dietary_category" required>
+            <option value="" {% if not diet %}selected{% endif %}>Choose a dietary category</option>
+            {% for option in ['Vegetarian', 'Vegan', 'Non-vegetarian', 'Eggetarian', 'Pescatarian', 'Other'] %}
+            <option value="{{ option }}" {% if diet == option %}selected{% endif %}>{{ option }}</option>
+            {% endfor %}
+        </select>
+    </label>
+</div>
+<label>Ingredients <small>One per line: numeric amount | unit | ingredient | optional metric equivalent | approximate or verified. Leave amount blank if unknown. Example: 1 | cup | rice | approximately 180 g | approximate</small>
+<textarea name="ingredients" rows="7" placeholder="1 | cup | basmati rice | approximately 180 g&#10;0.5 | tsp | cumin seeds&#10; |  | seasonal vegetables">{{ recipe.ingredient_text if recipe else '' }}</textarea></label>
+<div class="recipe-form-grid">
+    <label>Preparation time (minutes)<input name="preparation_time" type="number" min="0" max="1440" value="{{ recipe.preparation_time if recipe and recipe.preparation_time is not none else 15 }}"></label>
+    <label>Cooking time (minutes)<input name="cooking_time" type="number" min="0" max="1440" value="{{ recipe.cooking_time if recipe and recipe.cooking_time is not none else 20 }}"></label>
+    <label>Original servings<input name="servings" type="number" min="1" max="100" value="{{ recipe.servings if recipe and recipe.servings else 4 }}"></label>
+    <label>Difficulty
+        <select name="difficulty">
+            {% for option in ['Easy', 'Medium', 'Hard'] %}<option value="{{ option }}" {% if recipe and recipe.difficulty == option %}selected{% elif not recipe and option == 'Easy' %}selected{% endif %}>{{ option }}</option>{% endfor %}
+        </select>
+    </label>
+</div>
+<h3>Step-by-step cooking instructions</h3>
+{{ step_editor(recipe.steps_data if recipe else blank_steps) }}
+<div class="recipe-form-grid">
+    <label>Calories per serving<input name="calories_per_serving" type="number" min="0" step="0.1" value="{{ recipe.calories_per_serving if recipe and recipe.calories_per_serving is not none else '' }}"></label>
+    <label>Protein (g)<input name="protein_g" type="number" min="0" step="0.1" value="{{ recipe.protein_g if recipe and recipe.protein_g is not none else '' }}"></label>
+    <label>Carbohydrates (g)<input name="carbohydrates_g" type="number" min="0" step="0.1" value="{{ recipe.carbohydrates_g if recipe and recipe.carbohydrates_g is not none else '' }}"></label>
+    <label>Fat (g)<input name="fat_g" type="number" min="0" step="0.1" value="{{ recipe.fat_g if recipe and recipe.fat_g is not none else '' }}"></label>
+    <label>Fibre (g)<input name="fiber_g" type="number" min="0" step="0.1" value="{{ recipe.fiber_g if recipe and recipe.fiber_g is not none else '' }}"></label>
+    <label>Nutrition reliability
+        <select name="nutrition_is_estimated">
+            <option value="true" {% if not recipe or recipe.nutrition_is_estimated %}selected{% endif %}>Estimated / not independently verified</option>
+            <option value="false" {% if recipe and not recipe.nutrition_is_estimated %}selected{% endif %}>Verified source</option>
+        </select>
+    </label>
+</div>
+<label>Nutrition source, vitamins and minerals<textarea name="nutrition_notes" rows="2" maxlength="2000">{{ recipe.nutrition_notes or '' if recipe else '' }}</textarea></label>
+<div class="recipe-source-fields">
+    <h3>Recipe source provenance</h3>
+    <p class="muted">Record the original recipe source URL when importing a recipe. Leave blank for original NutriCircle content.</p>
+    <label>Source name<input name="source_name" maxlength="255" value="{{ recipe.source_data.get('source_name', '') if recipe else '' }}" placeholder="Publisher or source organization"></label>
+    <label>Source URL<input name="source_url" type="url" maxlength="1000" value="{{ recipe.source_data.get('source_url', '') if recipe else '' }}" placeholder="https://..."></label>
+    <label>Source notes<textarea name="source_notes" rows="2" maxlength="2000">{{ recipe.source_data.get('source_notes', '') if recipe else '' }}</textarea></label>
+    {% if recipe and recipe.source_data %}<label><input type="checkbox" name="remove_recipe_source" value="true"> Remove this recipe-source record</label>{% endif %}
+</div>
+<label>Food image URL or /static/ path<input name="image_url" type="text" maxlength="500" value="{{ recipe.image_url or '' if recipe else '' }}" placeholder="/static/images/recipes/vegetarian.svg"></label>
+<label>Ingredient substitutions <small>One per line: original | alternative | cooking effect | taste effect | nutrition effect. Plain text is also accepted.</small>
+<textarea name="substitution" rows="4" maxlength="2000">{{ recipe.substitution or '' if recipe else '' }}</textarea></label>
+<label>Health benefits<textarea name="benefits" rows="2" maxlength="2000">{{ recipe.benefits or '' if recipe else '' }}</textarea></label>
+<label>Serving suggestions<textarea name="serving_suggestions" rows="2" maxlength="2000">{{ recipe.serving_suggestions or '' if recipe else '' }}</textarea></label>
+<label>Storage instructions<textarea name="storage_instructions" rows="2" maxlength="2000">{{ recipe.storage_instructions or '' if recipe else '' }}</textarea></label>
+<label>Additional cooking variation<textarea name="cooking_variation" rows="2" maxlength="2000">{{ recipe.cooking_variation or '' if recipe else '' }}</textarea></label>
+{%- endmacro %}
+
+{% block title %}Recipe Management – NutriCircle{% endblock %}
+{% block content %}
+<section class="page-header"><div><p class="eyebrow">Admin and Homemaker</p><h1>Recipe management</h1><p>Add measured ingredients and detailed cooking steps. Leave unknown quantities or timings blank rather than guessing.</p></div><img class="title-image" src="{{ url_for('static', filename='images/indian-meal.svg') }}" alt="Recipe management"></section>
+<section class="admin-layout recipe-admin-layout">
+    <form class="form-card recipe-editor" method="post">
+        <h2>Add a recipe</h2>
+        {{ recipe_fields(None, blank_steps) }}
+        <button class="button" type="submit">Add recipe</button>
+    </form>
+    <div class="table-panel"><table><thead><tr><th>Recipe</th><th>Category</th><th>Actions</th></tr></thead><tbody>
+    {% for recipe in recipes %}
+    <tr>
+        <td>{{ recipe.recipe_name }}</td>
+        <td>{{ recipe.meal_category or recipe.category or 'General' }}</td>
+        <td>
+            <details><summary>Edit recipe</summary>
+                <form class="recipe-editor recipe-edit-form" method="post" action="{{ url_for('admin.edit_recipe', recipe_id=recipe.recipe_id) }}">
+                    {{ recipe_fields(recipe, blank_steps) }}
+                    <button class="button small" type="submit">Save recipe</button>
+                </form>
+            </details>
+            <form method="post" action="{{ url_for('admin.delete_recipe', recipe_id=recipe.recipe_id) }}" onsubmit="return confirm('Delete this recipe?')"><button class="text-button danger" type="submit">Delete</button></form>
+        </td>
+    </tr>
+    {% else %}<tr><td colspan="3">No recipes yet.</td></tr>{% endfor %}
+    </tbody></table></div>
+</section>
+{% endblock %}

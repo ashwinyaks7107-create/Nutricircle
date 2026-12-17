@@ -1,0 +1,170 @@
+{% extends 'base.html' %}
+{% block title %}{{ recipe.recipe_name }} – NutriCircle{% endblock %}
+{% block content %}
+<section class="detail-header recipe-hero">
+    <div>
+        <span class="category-pill">{{ recipe.meal_category or recipe.category or 'Recipe' }}</span>
+        <p class="eyebrow">{{ recipe.cuisine_type or 'Region not specified' }} · {{ recipe.dietary_category or ('Vegetarian' if recipe.is_vegetarian else 'Non-vegetarian') }}</p>
+        <h1>{{ recipe.recipe_name }}</h1>
+        {% if recipe.regional_name %}<p class="recipe-alternate-name">Also known as {{ recipe.regional_name }}</p>{% endif %}
+        <button type="button" class="button secondary small print-recipe-button" data-print-recipe><i data-lucide="printer"></i> Print recipe</button>
+        <p>{{ recipe.description or 'A recipe from your NutriCircle collection.' }}</p>
+        <div class="recipe-hero-meta">
+            <span>Prep <strong>{{ recipe.preparation_time or 0 }} min</strong></span>
+            <span>Cook <strong>{{ recipe.cooking_time or 0 }} min</strong></span>
+            <span>Total <strong>{{ (recipe.preparation_time or 0) + (recipe.cooking_time or 0) }} min</strong></span>
+            <span>Difficulty <strong>{{ recipe.difficulty or 'Not specified' }}</strong></span>
+            <span>Servings <strong>{{ recipe.servings or 1 }}</strong></span>
+        </div>
+    </div>
+    <img class="detail-recipe-image" src="{{ recipe.image_url or url_for('static', filename='images/indian-meal.svg') }}" alt="{{ recipe.recipe_name }}">
+</section>
+
+<section class="recipe-assistant" data-recipe-assistant
+         data-recipe-id="{{ recipe.recipe_id }}"
+         data-user-id="{{ user_id }}"
+         data-base-servings="{{ recipe.servings or 1 }}"
+         data-requested-servings="{{ requested_servings }}"
+         data-total-minutes="{{ (recipe.preparation_time or 0) + (recipe.cooking_time or 0) }}">
+    <div class="recipe-assistant-main">
+        <article class="nutrition-table ingredients-panel">
+            <div class="detail-title-row"><div><p class="eyebrow">First, get ready</p><h2>Ingredients Required</h2></div>
+                <form method="post" action="{{ url_for('recipe.toggle_favorite', recipe_id=recipe.recipe_id) }}"><button class="button secondary small" type="submit"><i data-lucide="heart"></i>{{ 'Saved to favourites' if is_favorite else 'Save to favourites' }}</button></form>
+            </div>
+            <div class="serving-control">
+                <label for="serving-select">Cooking for</label>
+                <select id="serving-select" data-serving-select>
+                    {% for amount in range(1, 7) %}<option value="{{ amount }}">{{ amount }} people</option>{% endfor %}
+                    <option value="custom">Custom servings</option>
+                </select>
+                <input type="number" min="1" max="100" step="1" value="{{ recipe.servings or 1 }}" data-custom-servings aria-label="Custom servings" hidden>
+                <span>Original recipe: {{ recipe.servings or 1 }} servings</span>
+            </div>
+            <ul class="ingredient-checklist">
+                {% for item in ingredients %}
+                <li>
+                    <label>
+                        <input type="checkbox" data-ingredient-check>
+                        <span class="ingredient-description">
+                            <span class="ingredient-name-quantity">
+                                <strong class="ingredient-name">{{ item.ingredient_name }}</strong>
+                                <span aria-hidden="true"> — </span>
+                                <strong data-ingredient-quantity
+                                        data-quantity="{{ item.quantity_value if item.quantity_value is not none else '' }}"
+                                        data-unit="{{ item.unit or '' }}"
+                                        data-approximate="{{ 1 if item.quantity_is_approximate else 0 }}">{{ 'Approx. ' if item.quantity_is_approximate else '' }}{{ item.quantity or 'Amount not recorded' }}</strong>
+                            </span>
+                            {% if item.quantity_is_approximate %}<small class="approximate-label">Estimate; verify before cooking</small>{% endif %}
+                            {% if item.metric_equivalent %}<small data-ingredient-metric>{{ item.metric_equivalent }}</small>{% endif %}
+                        </span>
+                    </label>
+                </li>
+                {% else %}<li>Ingredient details have not been recorded.</li>{% endfor %}
+            </ul>
+            <p class="muted">Only ingredients with a recorded numeric amount and unit are scaled. Unspecified quantities are never guessed.</p>
+
+            <section class="nutrition-summary" data-nutrition
+                     data-calories="{{ recipe.calories_per_serving if recipe.calories_per_serving is not none else '' }}"
+                     data-protein="{{ recipe.protein_g if recipe.protein_g is not none else '' }}"
+                     data-carbohydrates="{{ recipe.carbohydrates_g if recipe.carbohydrates_g is not none else '' }}"
+                     data-fat="{{ recipe.fat_g if recipe.fat_g is not none else '' }}"
+                     data-fibre="{{ recipe.fiber_g if recipe.fiber_g is not none else '' }}">
+                <h2>NUTRITION</h2>
+                <p class="nutrition-basis">Per serving · {% if recipe.servings %}1 of {{ recipe.servings }} original servings{% else %}Serving basis not recorded{% endif %} · {{ 'Estimated' if recipe.nutrition_is_estimated else 'Calculated' }}</p>
+                {% if nutrition_items %}
+                <div class="nutrition-value-grid">
+                    {% for label, value, unit in nutrition_items %}
+                    <span><strong data-nutrition-value data-nutrition-base="{{ value }}">{{ value }}{{ ' ' ~ unit }}</strong>{{ label }}</span>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="muted">Nutrition values are not recorded for this recipe.</p>
+                {% endif %}
+                {% if recipe.nutrition_notes %}<p class="nutrition-note">{{ recipe.nutrition_notes }}</p>{% endif %}
+                <p class="muted selected-nutrition">Selected serving total: <span data-total-nutrition></span></p>
+            </section>
+            {% if sources %}
+            <section class="recipe-source-list" aria-labelledby="recipe-sources-title">
+                <h3 id="recipe-sources-title">Sources and recipe notes</h3>
+                {% for source in sources %}
+                <p><strong>{{ source.source_role }}:</strong>
+                    {% if source.source_url %}<a href="{{ source.source_url }}" target="_blank" rel="noopener noreferrer">{{ source.source_name }}</a>{% else %}{{ source.source_name }}{% endif %}
+                    {% if source.source_notes %}<br><span class="muted">{{ source.source_notes }}</span>{% endif %}
+                </p>
+                {% endfor %}
+            </section>
+            {% endif %}
+        </article>
+
+        <section class="cooking-guide" data-cooking-guide aria-labelledby="cooking-guide-title">
+            <div class="cooking-guide-heading"><h2 id="cooking-guide-title">INSTRUCTIONS</h2></div>
+            {% if recipe.recipe_code and recipe.recipe_code[:3] in ['DES', 'SNK', 'DRK', 'DIN'] %}
+            <p class="muted">Step-specific ingredient quantities were not included in the supplied data. Use the measured amounts in the ingredient list.</p>
+            {% endif %}
+            {% if instruction_sections %}
+            <div class="continuous-instructions">
+                {% set ns = namespace(step_number=1) %}
+                {% for section in instruction_sections %}
+                <section class="instruction-section">
+                    <h3>{{ section.title }}</h3>
+                    <ol class="numbered-instructions">
+                        {% for step in section.steps %}
+                        <li>
+                            <span class="instruction-badge">{{ ns.step_number }}</span>
+                            <div class="instruction-copy">
+                                <p data-cooking-instruction data-original-instruction="{{ step.instruction }}">{{ step.instruction }}</p>
+                                {% if step.duration_minutes is not none or step.heat_level or step.covered is not none or step.expected_result or step.utensil %}
+                                <dl class="step-details">
+                                    {% if step.ingredient_use %}<div><dt>Ingredients</dt><dd data-step-ingredients data-original="{{ step.ingredient_use }}">{{ step.ingredient_use }}</dd></div>{% endif %}
+                                    {% if step.ingredient_quantities %}<div><dt>Ingredient quantities</dt><dd>{{ step.ingredient_quantities }}</dd></div>{% endif %}
+                                    {% if step.utensil %}<div><dt>Utensil</dt><dd>{{ step.utensil }}</dd></div>{% endif %}
+                                    {% if step.duration_minutes is not none %}<div><dt>Time</dt><dd>{{ 'Approximately ' if step.duration_is_approximate else '' }}{{ step.duration_minutes }} minutes</dd></div>{% endif %}
+                                    {% if step.heat_level %}<div><dt>Flame</dt><dd>{{ step.heat_level }}</dd></div>{% endif %}
+                                    {% if step.covered is not none %}<div><dt>Vessel</dt><dd>{{ 'Keep covered' if step.covered else 'Leave uncovered' }}</dd></div>{% endif %}
+                                    {% if step.expected_result %}<div><dt>Expected result</dt><dd>{{ step.expected_result }}</dd></div>{% endif %}
+                                </dl>
+                                {% endif %}
+                            </div>
+                        </li>
+                        {% set ns.step_number = ns.step_number + 1 %}
+                        {% endfor %}
+                    </ol>
+                </section>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="empty-state">No cooking steps have been entered for this recipe.</p>
+            {% endif %}
+        </section>
+
+        <section class="recipe-substitutions content-card">
+            <h2>Ingredient substitutions</h2>
+            {% if substitutions %}
+            <div class="table-panel"><table><thead><tr><th>Original</th><th>Alternative</th><th>Cooking</th><th>Taste</th><th>Nutrition</th></tr></thead><tbody>
+                {% for item in substitutions %}<tr><td>{{ item.original_ingredient }}</td><td>{{ item.substitute_ingredient }}</td><td>{{ item.cooking_effect or 'Not specified' }}</td><td>{{ item.taste_effect or 'Not specified' }}</td><td>{{ item.nutrition_effect or 'Not specified' }}</td></tr>{% endfor %}
+            </tbody></table></div>
+            {% elif recipe.substitution %}<p>{{ recipe.substitution }}</p>
+            {% else %}<p>No substitutions are recorded for this recipe.</p>{% endif %}
+        </section>
+    </div>
+
+    <aside class="recipe-safety detail-notes">
+        <h2>Cooking tips & safety</h2>
+        <ul>
+            <li>Use medium or low heat when unsure; stir foods that can stick and lower heat if they brown too quickly.</li>
+            <li>Check texture and doneness as you cook. Avoid relying on time alone when ingredient size or cookware differs.</li>
+            <li>Taste near the end and adjust salt or spices gradually.</li>
+            <li>Use dry cloths or oven mitts for hot cookware, and keep face and hands away from hot oil.</li>
+            <li>Refrigerate leftovers promptly in a covered container and reheat thoroughly before serving.</li>
+        </ul>
+        <h3>Health benefits</h3>
+        {% if recipe.benefits %}<p>{{ recipe.benefits }}</p>
+        {% elif recipe.vitamins_minerals %}<p>{{ recipe.vitamins_minerals }}</p>
+        {% else %}<p>Health benefit information is not recorded for this recipe.</p>{% endif %}
+        {% if recipe.allergens %}<h3>Allergens</h3><p>{{ recipe.allergens }}</p>{% endif %}
+        {% if recipe.serving_suggestions %}<h3>Serving suggestions</h3><p>{{ recipe.serving_suggestions }}</p>{% endif %}
+        {% if recipe.storage_instructions %}<h3>Storage</h3><p>{{ recipe.storage_instructions }}</p>{% endif %}
+        {% if recipe.cooking_variation %}<h3>Cooking variation</h3><p>{{ recipe.cooking_variation }}</p>{% endif %}
+    </aside>
+</section>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Nutrition Awareness – NutriCircle{% endblock %}
+{% block content %}
+<section class="page-header"><div><p class="eyebrow">Learn the basics</p><h1>Nutrition awareness</h1></div><img class="title-image" src="{{ url_for('static', filename='images/balanced-meal.svg') }}" alt="Balanced nutrition plate"></section>
+<section class="awareness-grid">
+    <article><h2>Balanced meals</h2><p>Include grains or millets, protein-rich foods, vegetables or fruit and enough water for a flexible everyday meal.</p></article>
+    <article><h2>Proteins</h2><p>Proteins provide amino acids for growth and repair. Pulses, dairy, eggs, fish, meat and plant foods contribute in different ways.</p></article>
+    <article><h2>Carbohydrates</h2><p>Carbohydrates are a major energy source. Whole grains, millets, fruits and vegetables can contribute fibre along with carbohydrate.</p></article>
+    <article><h2>Fats</h2><p>Fats supply energy and help absorb some vitamins. Amount and type matter, and individual needs vary.</p></article>
+    <article><h2>Hydration</h2><p>Drink water regularly according to thirst and conditions. Climate, activity and health needs affect individual requirements.</p></article>
+    <article><h2>Food labels</h2><p>Start with serving size, compare nutrient amounts and read ingredients. Sugar and sodium amounts are not the full story of a food.</p></article>
+    <article><h2>Food safety</h2><p>Wash hands, separate raw and ready-to-eat foods, cook safely and store prepared meals promptly.</p></article>
+    <article><h2>Food variety</h2><p>A varied diet makes it easier to obtain a broad range of nutrients and encourages local, seasonal choices.</p></article>
+</section>
+{% endblock %}

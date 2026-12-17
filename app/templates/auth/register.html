@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Register – NutriCircle{% endblock %}
+{% block content %}
+<section class="auth-layout">
+    <div class="auth-intro"><img class="title-image" src="{{ url_for('static', filename='images/fruit-basket.svg') }}" alt="Fresh healthy food"><p class="eyebrow">Join NutriCircle</p><h1>Create a learning-friendly account.</h1><p>Choose the account type that fits you.</p></div>
+    <form class="form-card" method="post">
+        <h2>Register</h2>
+        <label>Full name<input type="text" name="full_name" required minlength="2"></label>
+        <label>Email<input type="email" name="email" required></label>
+        <label>Password<input type="password" name="password" required minlength="8"></label>
+        <label>Account type<select name="role_name" required><option value="Citizen" selected>Citizen</option><option value="Homemaker">Homemaker</option></select></label>
+        <button class="button" type="submit">Create account</button>
+        <p class="form-note">Already registered? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+    </form>
+</section>
+{% endblock %}

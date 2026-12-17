@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}NutriCircle – Health and Nutrition Awareness{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <p class="eyebrow">Health knowledge for everyday choices</p>
+        <h1>Eat with variety, curiosity and balance.</h1>
+        <p>Explore approximately 188 foods, understand nutrients and build practical healthy-habit routines.</p>
+        <div class="hero-actions">
+            <a class="button" href="{{ url_for('food.food_list') }}">Explore foods</a>
+            <a class="button secondary" href="{{ url_for('awareness') }}">Learn nutrition basics</a>
+        </div>
+    </div>
+    <div class="hero-panel">
+        <div class="plate" aria-label="Nutrition chart showing vegetables, fruits, grains and protein">
+            <span class="plate-fruit">Fruits</span>
+            <span class="plate-veg">Vegetables</span>
+            <span class="plate-grain">Grains</span>
+            <span class="plate-protein">Protein</span>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-heading"><p class="eyebrow">Start exploring</p><h2>Tools for everyday nutrition</h2></div>
+    <div class="feature-grid">
+        <a class="feature-card" href="{{ url_for('food.food_list') }}"><span class="feature-icon"><i data-lucide="database"></i></span><h3>Food database</h3><p>Search and compare foods, nutrients and benefits.</p></a>
+        <a class="feature-card" href="{{ url_for('quiz.quiz') }}"><span class="feature-icon coral"><i data-lucide="clipboard-check"></i></span><h3>Nutrition quiz</h3><p>Test your understanding and review the answers.</p></a>
+    </div>
+</section>
+
+<section class="band">
+    <div><p class="eyebrow">Balanced by design</p><h2>Variety makes nutrition practical.</h2></div>
+    <p>Choose across food groups, respect local availability and use the data as approximate educational guidance.</p>
+</section>
+{% endblock %}

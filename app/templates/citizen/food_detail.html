@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}{{ food.food_name }} – NutriCircle{% endblock %}
+{% block content %}
+<section class="detail-header"><div><span class="category-pill">{{ food.category_name }}</span><p class="eyebrow">Food details</p><h1>{{ food.food_name }}</h1>{% if food.regional_name %}<p>Regional name: {{ food.regional_name }}</p>{% endif %}{% if food.botanical_name %}<p class="muted">{{ food.botanical_name }}</p>{% endif %}<p>{{ food.serving_description or food.serving_reference or 'Serving not specified' }}</p></div><img class="title-image" src="{{ url_for('static', filename='images/fruit-basket.svg') }}" alt="{{ food.food_name }}"></section>
+<section class="nutrition-layout">
+    <div class="nutrition-table">
+        <h2>Approximate nutrition</h2>
+        <dl>
+            <div><dt>Calories per 100 g</dt><dd>{{ food.calories_kcal if food.calories_kcal is not none else 'Unavailable' }} kcal</dd></div>
+            <div><dt>Calories per serving</dt><dd>{{ food.calories_per_serving if food.calories_per_serving is not none else 'Unavailable' }} kcal</dd></div>
+            <div><dt>Serving size</dt><dd>{{ food.serving_size_g if food.serving_size_g is not none else 'Unavailable' }} g</dd></div>
+            <div><dt>Protein</dt><dd>{{ food.protein_g if food.protein_g is not none else 'Unavailable' }} g</dd></div>
+            <div><dt>Carbohydrates</dt><dd>{{ food.carbohydrates_g if food.carbohydrates_g is not none else 'Unavailable' }} g</dd></div>
+            <div><dt>Fat</dt><dd>{{ food.fat_g if food.fat_g is not none else 'Unavailable' }} g</dd></div>
+            <div><dt>Fiber</dt><dd>{{ food.fiber_g if food.fiber_g is not none else 'Unavailable' }} g</dd></div>
+            <div><dt>Sugar</dt><dd>{{ food.sugar_g if food.sugar_g is not none else 'Unavailable' }} g</dd></div>
+            <div><dt>Water</dt><dd>{{ food.water_content_g if food.water_content_g is not none else 'Unavailable' }} g</dd></div>
+        </dl>
+    </div>
+    <aside class="detail-notes"><h2>Common vitamins</h2><p>{{ food.vitamins or 'Not available' }}</p><h2>Common minerals</h2><p>{{ food.minerals or 'Not available' }}</p><h2>General benefit</h2><p>{{ food.benefit or 'Not available' }}</p></aside>
+</section>
+<p class="data-note"><strong>Data note:</strong> {{ food.data_quality }}</p>
+{% if food.source_name or food.source_url %}
+<p class="data-note"><strong>Nutrition source:</strong>{% if food.source_url %} <a href="{{ food.source_url }}" target="_blank" rel="noopener noreferrer">{{ food.source_name or 'Source' }}</a>{% else %} {{ food.source_name }}{% endif %}</p>
+{% endif %}
+{% if food.verification_status %}<p class="data-note"><strong>Verification:</strong> {{ food.verification_status }}</p>{% endif %}
+{% endblock %}

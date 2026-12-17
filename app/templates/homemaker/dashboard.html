@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block title %}Homemaker Dashboard – NutriCircle{% endblock %}
+{% block content %}
+<section class="dashboard-header"><div><p class="eyebrow">Homemaker section</p><h1>Plan balanced family meals</h1></div><img class="title-image" src="{{ url_for('static', filename='images/indian-meal.svg') }}" alt="Indian family meal"></section>
+<section class="dashboard-grid">
+<a class="dashboard-card" href="{{ url_for('user.homemaker_meal_quiz') }}"><span class="stat-icon orange"><i data-lucide="clipboard-list"></i></span><h2>Family cooking quiz</h2><p>Personalise a balanced weekly plan for your household.</p></a>
+<a class="dashboard-card" href="{{ url_for('recipe.recipe_list') }}"><span class="stat-icon coral"><i data-lucide="chef-hat"></i></span><h2>{{ recipe_total }} Indian recipes</h2><p>Browse affordable recipes and cooking instructions.</p></a>
+<a class="dashboard-card" href="{{ url_for('admin.recipes') }}"><span class="stat-icon green"><i data-lucide="book-plus"></i></span><h2>Manage recipes</h2><p>Add, update or remove recipes and their cooking steps.</p></a>
+<article class="dashboard-card"><span class="stat-icon green"><i data-lucide="wheat"></i></span><h2>Affordable choices</h2><p>Use seasonal and locally available foods when possible.</p></article>
+<article class="dashboard-card"><span class="stat-icon blue"><i data-lucide="droplets"></i></span><h2>Hydration & safety</h2><p>Keep water available and prepare food safely.</p></article>
+</section>
+<section class="section">
+    <div class="section-heading"><p class="eyebrow">Curated recipe collections</p><h2>Browse by category</h2></div>
+    <div class="dashboard-grid">
+        {% for collection in recipe_collections %}
+        <a class="dashboard-card" href="{{ url_for('recipe.recipe_list', category=collection.category) }}">
+            <span class="category-pill">{{ collection.count }} recipes</span>
+            <h2>{{ collection.category }}</h2>
+            <p>Browse recipes with ingredients, nutrition estimates, and cooking steps.</p>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+<section class="section profile-preferences">
+    <div class="section-heading"><p class="eyebrow">Household meal-planning profile</p><h2>Dietary preference</h2><p>Change this preference for your next household plan. Previous plans are retained.</p></div>
+    <form class="filter-bar" method="post" action="{{ url_for('user.update_food_preferences') }}">
+        <select name="dietary_preference" required>
+            {% for preference in ['Vegetarian','Eggetarian','Non-Vegetarian'] %}
+            <option value="{{ preference }}" {% if food_preferences and food_preferences.dietary_preference == preference %}selected{% endif %}>{{ preference }}</option>
+            {% endfor %}
+        </select>
+        <button class="button small" type="submit">Update preference</button>
+    </form>
+</section>
+{% if meal_plan %}
+<section class="section meal-plan-section">
+    <div class="section-heading"><p class="eyebrow">Household meal plan · {{ meal_plan.dietary_preference }} · saved {{ meal_plan.created_at }}</p><h2>Your personalized seven-day meal plan</h2><p>Generated from your household's own quiz answers and dietary preference. Each attempt creates a new saved plan without replacing earlier plans.</p></div>
+    <div class="meal-plan-grid">
+        {% for day in meal_plan.days %}
+        <article class="meal-plan-card"><h3>{{ day.day }}</h3>
+            {% for slot, label in [('early_morning','Early morning'),('breakfast','Breakfast'),('mid_morning','Mid-morning'),('lunch','Lunch'),('evening_snack','Evening snack'),('dinner','Dinner')] %}
+                {% set meal = day.get(slot) %}
+                {% if meal %}<div><span>{{ label }}</span>{% if meal.recipe_id %}<a href="{{ url_for('recipe.recipe_detail', recipe_id=meal.recipe_id, servings=meal.plan_servings or 4) }}">{{ meal.plan_meal_name or meal.recipe_name }}</a>{% if meal.plan_servings %}<small>{{ meal.plan_servings }} servings</small>{% endif %}{% else %}<strong>{{ meal.plan_meal_name or meal.recipe_name }}</strong>{% endif %}</div>{% endif %}
+            {% endfor %}
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+<section class="section dashboard-analysis">
+    <div class="section-heading"><p class="eyebrow">Household profile · private to this homemaker account</p><h2>Nutrition Quiz and Household Food Habit Analysis</h2><p>This section uses only quiz answers saved under your account; it does not read other citizens' private records.</p></div>
+    {% if quiz_analytics.latest %}
+    <div class="dashboard-analysis-grid">
+        <article class="dashboard-card"><span class="category-pill">Latest nutrition knowledge score</span><strong class="dashboard-score">{{ quiz_analytics.latest.score_percent if quiz_analytics.latest.score_percent is not none else '—' }}{% if quiz_analytics.latest.score_percent is not none %}%{% endif %}</strong><p>{{ quiz_analytics.attempts|length }} household quiz attempts saved.</p></article>
+        <article class="dashboard-card"><span class="category-pill">Meal preference</span><strong class="dashboard-score">{{ meal_plan.dietary_preference if meal_plan else 'Not set' }}</strong><p>Used when creating this household's latest plan.</p></article>
+    </div>
+    <div class="quiz-score-history" aria-label="Recent household quiz scores">
+        {% for attempt in quiz_analytics.attempts|reverse %}
+        <div class="quiz-score-bar"><span>{{ attempt.attempted_at.strftime('%d %b') if attempt.attempted_at.strftime is defined else attempt.attempted_at }}</span><div><i style="width:{{ attempt.score_percent or 0 }}%"></i></div><strong>{{ attempt.score_percent if attempt.score_percent is not none else '—' }}{% if attempt.score_percent is not none %}%{% endif %}</strong></div>
+        {% endfor %}
+    </div>
+    {% if quiz_analytics.latest_profile %}
+    <div class="quiz-habit-summary">
+        <h3>Latest household food habits and preferences</h3>
+        {% for item in quiz_analytics.latest_profile %}
+        <p><span>{{ item.question }}</span><strong>{{ item.answer }}</strong></p>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% if quiz_analytics.changes %}
+    <div class="quiz-habit-summary">
+        <h3>Changes across repeated questions</h3>
+        {% for item in quiz_analytics.changes %}
+        <p><span>{{ item.question }}</span><strong>{{ item.earlier }} → {{ item.latest }}</strong></p>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% else %}<p class="empty-state">Complete the household quiz to build a private household profile.</p>{% endif %}
+</section>
+<section class="section"><div class="section-heading"><h2>Learning modules</h2></div><div class="awareness-grid">{% for module in modules %}<article><h3>{{ module.title }}</h3><p>{{ module.summary }}</p></article>{% endfor %}</div></section>
+<section class="section"><div class="section-heading"><h2>Quick recipe ideas</h2></div><div class="recipe-grid">{% for recipe in recipes %}<article class="recipe-card"><img class="recipe-thumb" src="{{ recipe.image_url or url_for('static', filename='images/indian-meal.svg') }}" alt="{{ recipe.recipe_name }}"><span class="category-pill">{{ recipe.category or 'Indian recipe' }}</span><h3>{{ recipe.recipe_name }}</h3><p>{{ recipe.description }}</p><a class="text-link" href="{{ url_for('recipe.recipe_detail', recipe_id=recipe.recipe_id) }}">View recipe →</a></article>{% endfor %}</div></section>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard – NutriCircle{% endblock %}
+{% block content %}
+<section class="dashboard-header"><div><p class="eyebrow">Administrator</p><h1>Content and participation</h1></div><img class="title-image" src="{{ url_for('static', filename='images/nutrition-quiz.svg') }}" alt="Administration dashboard"></section>
+<section class="dashboard-grid"><a class="dashboard-card" href="{{ url_for('admin.users') }}"><span class="stat-icon">{{ stats.users }}</span><h2>Users</h2></a><a class="dashboard-card" href="{{ url_for('admin.foods') }}"><span class="stat-icon">{{ stats.foods }}</span><h2>Foods</h2></a><a class="dashboard-card" href="{{ url_for('admin.recipes') }}"><span class="stat-icon">{{ stats.recipes }}</span><h2>Recipe management</h2></a><a class="dashboard-card" href="{{ url_for('admin.reports') }}"><span class="stat-icon">{{ stats.attempts }}</span><h2>Quiz attempts</h2></a></section>
+{% endblock %}

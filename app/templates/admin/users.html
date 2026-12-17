@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Manage Users – NutriCircle{% endblock %}
+{% block content %}
+<section class="page-header"><div><p class="eyebrow">Administration</p><h1>Users</h1></div><img class="title-image" src="{{ url_for('static', filename='images/nutrition-quiz.svg') }}" alt="User reports"></section>
+<div class="table-panel"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Registered</th></tr></thead><tbody>{% for user in users %}<tr><td>{{ user.full_name }}</td><td>{{ user.email }}</td><td>{{ user.role_name }}</td><td>{% if user.is_active %}Active{% else %}Inactive{% endif %}</td><td>{{ user.created_at }}</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

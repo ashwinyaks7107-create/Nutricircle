@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Healthy Recipes – NutriCircle{% endblock %}
+{% block content %}
+<section class="page-header"><div><p class="eyebrow">Affordable everyday cooking</p><h1>Healthy recipes</h1></div><img class="title-image" src="{{ url_for('static', filename='images/indian-meal.svg') }}" alt="Healthy Indian recipe"></section>
+<form class="recipe-filters" method="get">
+    <label><span>Search</span><input type="search" name="q" value="{{ search }}" placeholder="Recipe name or ingredient"></label>
+    <label><span>Category</span><select name="category"><option value="">All categories</option>{% for item in categories %}<option value="{{ item.category }}" {% if category == item.category %}selected{% endif %}>{{ item.category }}</option>{% endfor %}</select></label>
+    <label><span>Total time</span><select name="prep"><option value="">Any time</option><option value="under30" {% if prep == 'under30' %}selected{% endif %}>Under 30 min</option><option value="30to45" {% if prep == '30to45' %}selected{% endif %}>30–45 min</option><option value="over45" {% if prep == 'over45' %}selected{% endif %}>Over 45 min</option></select></label>
+    <label><span>Nutritional property</span><select name="nutrition"><option value="">All properties</option><option value="high_protein" {% if nutrition == 'high_protein' %}selected{% endif %}>High protein</option><option value="low_calorie" {% if nutrition == 'low_calorie' %}selected{% endif %}>Low calorie</option><option value="high_fibre" {% if nutrition == 'high_fibre' %}selected{% endif %}>High fibre</option></select></label>
+    <label><span>Meal type</span><select name="meal_category"><option value="">All meal types</option>{% for item in ['Breakfast','Lunch','Dinner','Snacks','Drinks','Desserts','Other'] %}<option value="{{ item }}" {% if meal_category == item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select></label>
+    <label><span>Dietary type</span><select name="dietary_category"><option value="">All diets</option>{% for item in ['Vegetarian','Vegan','Eggetarian','Pescatarian','Non-Vegetarian'] %}<option value="{{ item }}" {% if dietary_category == item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select></label>
+    <label><span>Food type</span><select name="food_type"><option value="">All food types</option>{% for item in ['Solid','Liquid'] %}<option value="{{ item }}" {% if food_type == item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select></label>
+    <label><span>Region</span><select name="region"><option value="">All regions</option>{% for item in regions %}<option value="{{ item.cuisine_type }}" {% if region == item.cuisine_type %}selected{% endif %}>{{ item.cuisine_type }}</option>{% endfor %}</select></label>
+    <button class="button small" type="submit">Apply filters</button>
+</form>
+<div class="recipe-count"><strong>{{ total }}</strong> authentic Indian recipes</div>
+<section class="recipe-grid">{% for recipe in recipes %}<article class="recipe-card">
+    <img class="recipe-thumb" src="{{ recipe.image_url or url_for('static', filename='images/indian-meal.svg') }}" alt="{{ recipe.recipe_name }}">
+    <div class="recipe-card-head"><span class="category-pill">{{ recipe.meal_category or recipe.category or 'General' }}</span><form method="post" action="{{ url_for('recipe.toggle_favorite', recipe_id=recipe.recipe_id) }}"><button class="favorite-button {% if recipe.recipe_id in favorite_ids %}saved{% endif %}" type="submit" aria-label="Save {{ recipe.recipe_name }}"><i data-lucide="heart"></i></button></form></div>
+    {% if recipe.cuisine_type %}<p class="recipe-cuisine">{{ recipe.cuisine_type }} · {{ recipe.dietary_category or ('Vegetarian' if recipe.is_vegetarian else 'Non-vegetarian') }}</p>{% endif %}
+    <h2>{{ recipe.recipe_name }}</h2><p>{{ recipe.description }}</p>
+    <div class="recipe-meta"><span><i data-lucide="clock-3"></i>{{ (recipe.preparation_time if recipe.preparation_time is not none else 15) + (recipe.cooking_time if recipe.cooking_time is not none else 20) }} min</span><span><i data-lucide="flame"></i>{{ recipe.calories_per_serving if recipe.calories_per_serving is not none else '—' }} kcal</span></div>
+    <a class="text-link" href="{{ url_for('recipe.recipe_detail', recipe_id=recipe.recipe_id) }}">View recipe →</a>
+</article>{% else %}<p class="empty-state">No recipes match your search.</p>{% endfor %}</section>
+{% if total_pages > 1 %}<nav class="pagination" aria-label="Recipe pages">{% if page > 1 %}<a href="{{ url_for('recipe.recipe_list', q=search, category=category, region=region, meal_category=meal_category, dietary_category=dietary_category, food_type=food_type, prep=prep, nutrition=nutrition, page=page-1) }}">← Previous</a>{% endif %}<span>Page {{ page }} of {{ total_pages }}</span>{% if page < total_pages %}<a href="{{ url_for('recipe.recipe_list', q=search, category=category, region=region, meal_category=meal_category, dietary_category=dietary_category, food_type=food_type, prep=prep, nutrition=nutrition, page=page+1) }}">Next →</a>{% endif %}</nav>{% endif %}
+{% endblock %}

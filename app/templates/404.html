@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}Not Found – NutriCircle{% endblock %}
+{% block content %}<section class="page-header"><div><p class="eyebrow">404</p><h1>This page could not be found.</h1><a class="button" href="{{ url_for('home') }}">Return home</a></div><img class="title-image" src="{{ url_for('static', filename='images/balanced-meal.svg') }}" alt="Nutrition navigation"></section>{% endblock %}

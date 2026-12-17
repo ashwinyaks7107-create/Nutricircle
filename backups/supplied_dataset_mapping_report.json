@@ -1,0 +1,124 @@
+{
+  "source": "C:\\MySQLData\\nutitional values.xlsx",
+  "sheets": {
+    "foods": {
+      "records": 150,
+      "columns": [
+        "food_id",
+        "food_name",
+        "category",
+        "regional_name",
+        "botanical_name",
+        "usda_fdc_id",
+        "usda_description",
+        "match_type",
+        "serving_size_g",
+        "serving_description",
+        "calories_per_serving_kcal",
+        "energy_kcal_per_100g",
+        "protein_g_per_100g",
+        "carbohydrate_g_per_100g",
+        "total_fat_g_per_100g",
+        "fibre_g_per_100g",
+        "sugars_g_per_100g",
+        "water_g_per_100g",
+        "calcium_mg_per_100g",
+        "iron_mg_per_100g",
+        "magnesium_mg_per_100g",
+        "potassium_mg_per_100g",
+        "vitamin_c_mg_per_100g",
+        "folate_ug_dfe_per_100g",
+        "source_name",
+        "source_url",
+        "data_verification_status"
+      ]
+    },
+    "recipes": {
+      "records": 60,
+      "columns": [
+        "recipe_id",
+        "recipe_name",
+        "category",
+        "source_name",
+        "source_url",
+        "date_published",
+        "servings",
+        "servings_text",
+        "prep_time_min",
+        "cook_time_min",
+        "total_time_min",
+        "ingredient_count",
+        "step_count",
+        "description",
+        "nutrition_status",
+        "verification_status"
+      ]
+    },
+    "ingredients": {
+      "records": 812,
+      "columns": [
+        "recipe_id",
+        "line_no",
+        "ingredient_text",
+        "quantity_parsed"
+      ]
+    },
+    "steps": {
+      "records": 818,
+      "columns": [
+        "recipe_id",
+        "step_no",
+        "instruction"
+      ]
+    },
+    "nutrition": {
+      "records": 60,
+      "columns": [
+        "recipe_id",
+        "recipe_name",
+        "servings",
+        "ingredient_lines",
+        "lines_quantified",
+        "line_coverage_pct",
+        "status",
+        "excluded_lines",
+        "per_serving_kcal",
+        "per_serving_protein_g",
+        "per_serving_fat_g",
+        "per_serving_carb_g",
+        "per_serving_fibre_g",
+        "per_serving_calcium_mg",
+        "per_serving_iron_mg",
+        "per_serving_potassium_mg",
+        "per_serving_sodium_mg",
+        "per_serving_vitC_mg",
+        "per_serving_vitA_ug_RAE",
+        "per_serving_folate_ug",
+        "per_serving_vitB12_ug",
+        "per_serving_zinc_mg",
+        "recipe_total_kcal",
+        "recipe_total_protein_g",
+        "recipe_total_fat_g",
+        "recipe_total_carb_g",
+        "recipe_total_fibre_g",
+        "recipe_total_calcium_mg",
+        "recipe_total_iron_mg",
+        "recipe_total_potassium_mg",
+        "recipe_total_sodium_mg",
+        "recipe_total_vitC_mg",
+        "recipe_total_vitA_ug_RAE",
+        "recipe_total_folate_ug",
+        "recipe_total_vitB12_ug",
+        "recipe_total_zinc_mg"
+      ]
+    }
+  },
+  "rejected": [],
+  "require_verification": [],
+  "imported": {
+    "foods": 150,
+    "recipes": 60,
+    "ingredients": 812,
+    "steps": 818
+  }
+}
