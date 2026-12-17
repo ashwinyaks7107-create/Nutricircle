@@ -345,6 +345,7 @@ def _ensure_mysql_tracker_columns(db):
         db,
         "tracker_entries",
         {
+            "recipe_id": "INT",
             "quantity_value": "DECIMAL(12,3)",
             "quantity_unit": "VARCHAR(20)",
             "quantity_grams": "DECIMAL(12,3)",
@@ -352,6 +353,7 @@ def _ensure_mysql_tracker_columns(db):
             "conversion_note": "VARCHAR(255)",
         },
     )
+    _ensure_mysql_index(db, "tracker_entries", "idx_tracker_entries_recipe", "recipe_id")
     _ensure_mysql_columns(
         db,
         "nutrition_goals",

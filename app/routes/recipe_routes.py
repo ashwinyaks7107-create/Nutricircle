@@ -11,53 +11,83 @@ def _instruction_sections(recipe_name, steps):
         return []
 
     recipe_label = recipe_name or "Recipe"
-    lower_name = recipe_label.lower()
 
-    def section_name(index, text):
-        lower_text = text.lower()
-        if "dough" in lower_text:
-            return f"How to Make Dough for {recipe_label}"
-        if "stuff" in lower_text or "filling" in lower_text or "masala" in lower_text and "dosa" in lower_name:
-            return f"How to Make {recipe_label} Filling"
+    def section_name(text):
+        lower_text = (text or "").lower()
+        if "serve" in lower_text or "garnish" in lower_text:
+            return "Serving"
+        if "dough" in lower_text or "knead" in lower_text:
+            return "Preparing the dough"
+        if "stuff" in lower_text or "filling" in lower_text:
+            return "Preparing the filling"
         if "batter" in lower_text:
-            if "ferment" in lower_text or "rest" in lower_text:
-                return "How to Ferment the Batter"
-            return "How to Prepare the Batter"
-        if "temper" in lower_text or "splutter" in lower_text:
-            return "How to Prepare the Tempering"
-        if "vegetable" in lower_text and ("prepare" in lower_text or "chop" in lower_text):
-            return "How to Prepare the Vegetables"
+            return "Preparing the batter"
         if "soak" in lower_text:
-            return "How to Soak and Prepare the Ingredients"
-        if "steam" in lower_text:
-            return "How to Steam the Recipe"
-        if "serv" in lower_text or "enjoy" in lower_text:
-            return f"How to Serve {recipe_label}"
-        if "knead" in lower_text or "roll" in lower_text:
-            return f"How to Make {recipe_label}"
-        if "cook" in lower_text or "roast" in lower_text or "saute" in lower_text or "sauté" in lower_text:
-            return f"How to Cook {recipe_label}"
-        return f"How to Make {recipe_label}"
+            return "Preparing the ingredients"
+        if "temper" in lower_text or "tadka" in lower_text or "splutter" in lower_text:
+            return "Preparing the tempering"
+        if "chop" in lower_text or "prepare" in lower_text:
+            return "Preparing the ingredients"
+        return f"Cooking {recipe_label}"
+
+    def simple_sentence(text):
+        if not text:
+            return ""
+        replacements = (
+            ("saute", "cook while stirring gently"),
+            ("sauté", "cook while stirring gently"),
+            ("simmer", "cook on low heat"),
+            ("knead until pliable", "knead until the dough is soft and easy to shape"),
+            ("temper the spices", "heat the oil and add the spices until they release their aroma"),
+            ("temper", "heat the oil and add the spices"),
+        )
+        result = str(text).strip()
+        for old, new in replacements:
+            result = result.replace(old, new).replace(old.capitalize(), new.capitalize())
+        if not result.endswith((".", "!", "?")):
+            result += "."
+        return result
 
     sections = []
     current_title = None
-    current_steps = []
+    sentences = []
     for step in steps:
-        title = (step.get("title") or "").strip()
-        if title:
-            title = title
-        else:
-            title = section_name(step["step_number"], step["instruction"])
-
+        title = (step.get("title") or "").strip() or section_name(step.get("instruction"))
         if title != current_title:
-            if current_steps:
-                sections.append({"title": current_title, "steps": current_steps})
+            if sentences:
+                sections.append({"title": current_title, "paragraph": " ".join(sentences)})
             current_title = title
-            current_steps = [step]
-        else:
-            current_steps.append(step)
-    if current_steps:
-        sections.append({"title": current_title, "steps": current_steps})
+            sentences = []
+
+        sentence = simple_sentence(step.get("instruction"))
+        details = []
+        if step.get("ingredient_use"):
+            details.append(f"Use {step['ingredient_use']}")
+        if step.get("ingredient_quantities"):
+            details.append(f"Use {step['ingredient_quantities']}")
+        if step.get("duration_minutes") is not None:
+            prefix = "for approximately" if step.get("duration_is_approximate") else "for"
+            details.append(f"{prefix} {step['duration_minutes']} minutes")
+        if step.get("heat_level"):
+            details.append(f"Use {step['heat_level']} heat")
+        if step.get("covered") is not None:
+            details.append("keep the vessel covered" if step["covered"] else "leave the vessel uncovered")
+        if step.get("stirring_instruction"):
+            details.append(step["stirring_instruction"])
+        if step.get("utensil"):
+            details.append(f"in {step['utensil']}")
+        if step.get("tip"):
+            details.append(f"Tip: {step['tip']}")
+        if step.get("expected_result"):
+            details.append(f"Continue until {step['expected_result']}")
+        if details:
+            detail_text = "; ".join(details)
+            if not detail_text.endswith((".", "!", "?")):
+                detail_text += "."
+            sentence = f"{sentence.rstrip('.')}. {detail_text}"
+        sentences.append(sentence)
+    if sentences:
+        sections.append({"title": current_title, "paragraph": " ".join(sentences)})
     return sections
 
 

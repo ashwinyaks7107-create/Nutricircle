@@ -294,6 +294,12 @@ dl { margin:0; } dl div { display:grid; grid-template-columns:1fr 1fr; padding:1
 }
 .recipe-assistant-main { display:grid; gap:20px; min-width:0; }
 .recipe-assistant .ingredients-panel,.recipe-substitutions,.recipe-safety { margin:0; }
+.ingredient-chip-list { display:flex; flex-wrap:wrap; gap:9px; list-style:none; padding:0; margin:12px 0 0; }
+.ingredient-chip { display:flex; flex-direction:column; min-width:150px; max-width:100%; padding:9px 12px; border:1px solid #b9d1bc; border-radius:12px; background:#f5faf5; line-height:1.35; }
+.ingredient-chip strong { font-size:14px; }
+.ingredient-chip span { color:var(--muted); font-size:13px; }
+.ingredient-chip small { margin-top:3px; color:var(--muted); }
+.instruction-paragraph { margin:0; color:#17243a; font-size:17px; line-height:1.75; }
 .serving-control { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:18px 0; padding:14px; border-radius:14px; background:#f3f8f2; }
 .serving-control label { font-weight:850; }
 .serving-control select,.serving-control input { width:auto; min-width:145px; }
@@ -473,6 +479,11 @@ dl { margin:0; } dl div { display:grid; grid-template-columns:1fr 1fr; padding:1
 .tracker-reference,.tracker-conversion-note { margin:0; color:var(--muted); font-size:12px; }
 .tracker-item-nutrition { display:flex; flex-wrap:wrap; gap:6px; min-height:0; }
 .tracker-item-nutrition span { padding:4px 7px; border-radius:7px; background:white; color:var(--teal); font-size:11px; font-weight:800; }
+.tracker-recipe-preview { display:flex; align-items:center; gap:10px; padding:9px; border:1px solid #b9d1bc; border-radius:12px; background:#f5faf5; }
+.tracker-recipe-preview[hidden] { display:none; }
+.tracker-recipe-preview img { width:52px; height:52px; object-fit:cover; border-radius:9px; }
+.tracker-recipe-preview div { display:grid; gap:2px; min-width:0; }
+.tracker-recipe-preview span,.tracker-recipe-preview small { color:var(--muted); }
 .tracker-live-total { padding:12px; border-radius:12px; background:#edf7f3; color:var(--teal); font-size:13px; font-weight:800; }
 .tracker-sidebar { min-width:0; }
 .tracker-panel { padding:22px; border-radius:18px; background:white; box-shadow:var(--shadow); }

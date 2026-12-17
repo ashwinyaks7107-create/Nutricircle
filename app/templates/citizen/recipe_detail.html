@@ -40,24 +40,15 @@
                 <input type="number" min="1" max="100" step="1" value="{{ recipe.servings or 1 }}" data-custom-servings aria-label="Custom servings" hidden>
                 <span>Original recipe: {{ recipe.servings or 1 }} servings</span>
             </div>
-            <ul class="ingredient-checklist">
+            <ul class="ingredient-chip-list">
                 {% for item in ingredients %}
-                <li>
-                    <label>
-                        <input type="checkbox" data-ingredient-check>
-                        <span class="ingredient-description">
-                            <span class="ingredient-name-quantity">
-                                <strong class="ingredient-name">{{ item.ingredient_name }}</strong>
-                                <span aria-hidden="true"> — </span>
-                                <strong data-ingredient-quantity
-                                        data-quantity="{{ item.quantity_value if item.quantity_value is not none else '' }}"
-                                        data-unit="{{ item.unit or '' }}"
-                                        data-approximate="{{ 1 if item.quantity_is_approximate else 0 }}">{{ 'Approx. ' if item.quantity_is_approximate else '' }}{{ item.quantity or 'Amount not recorded' }}</strong>
-                            </span>
-                            {% if item.quantity_is_approximate %}<small class="approximate-label">Estimate; verify before cooking</small>{% endif %}
-                            {% if item.metric_equivalent %}<small data-ingredient-metric>{{ item.metric_equivalent }}</small>{% endif %}
-                        </span>
-                    </label>
+                <li class="ingredient-chip">
+                    <strong>{{ item.ingredient_name }}</strong>
+                    <span data-ingredient-quantity
+                          data-quantity="{{ item.quantity_value if item.quantity_value is not none else '' }}"
+                          data-unit="{{ item.unit or '' }}"
+                          data-approximate="{{ 1 if item.quantity_is_approximate else 0 }}">{{ 'Approx. ' if item.quantity_is_approximate else '' }}{{ item.quantity or 'Amount not recorded' }}</span>
+                    {% if item.metric_equivalent %}<small data-ingredient-metric>{{ item.metric_equivalent }}</small>{% endif %}
                 </li>
                 {% else %}<li>Ingredient details have not been recorded.</li>{% endfor %}
             </ul>
@@ -103,32 +94,10 @@
             {% endif %}
             {% if instruction_sections %}
             <div class="continuous-instructions">
-                {% set ns = namespace(step_number=1) %}
                 {% for section in instruction_sections %}
                 <section class="instruction-section">
                     <h3>{{ section.title }}</h3>
-                    <ol class="numbered-instructions">
-                        {% for step in section.steps %}
-                        <li>
-                            <span class="instruction-badge">{{ ns.step_number }}</span>
-                            <div class="instruction-copy">
-                                <p data-cooking-instruction data-original-instruction="{{ step.instruction }}">{{ step.instruction }}</p>
-                                {% if step.duration_minutes is not none or step.heat_level or step.covered is not none or step.expected_result or step.utensil %}
-                                <dl class="step-details">
-                                    {% if step.ingredient_use %}<div><dt>Ingredients</dt><dd data-step-ingredients data-original="{{ step.ingredient_use }}">{{ step.ingredient_use }}</dd></div>{% endif %}
-                                    {% if step.ingredient_quantities %}<div><dt>Ingredient quantities</dt><dd>{{ step.ingredient_quantities }}</dd></div>{% endif %}
-                                    {% if step.utensil %}<div><dt>Utensil</dt><dd>{{ step.utensil }}</dd></div>{% endif %}
-                                    {% if step.duration_minutes is not none %}<div><dt>Time</dt><dd>{{ 'Approximately ' if step.duration_is_approximate else '' }}{{ step.duration_minutes }} minutes</dd></div>{% endif %}
-                                    {% if step.heat_level %}<div><dt>Flame</dt><dd>{{ step.heat_level }}</dd></div>{% endif %}
-                                    {% if step.covered is not none %}<div><dt>Vessel</dt><dd>{{ 'Keep covered' if step.covered else 'Leave uncovered' }}</dd></div>{% endif %}
-                                    {% if step.expected_result %}<div><dt>Expected result</dt><dd>{{ step.expected_result }}</dd></div>{% endif %}
-                                </dl>
-                                {% endif %}
-                            </div>
-                        </li>
-                        {% set ns.step_number = ns.step_number + 1 %}
-                        {% endfor %}
-                    </ol>
+                    <p class="instruction-paragraph">{{ section.paragraph }}</p>
                 </section>
                 {% endfor %}
             </div>

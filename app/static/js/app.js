@@ -17,6 +17,16 @@ document.querySelectorAll('[data-smart-tracker]').forEach((tracker) => {
     const rowTemplate = document.querySelector('[data-food-item-template]');
     const addFoodButton = tracker.querySelector('[data-add-food]');
     const liveTotal = tracker.querySelector('[data-live-meal-total]');
+    const mealForm = tracker.querySelector('[data-meal-form]');
+    if (mealForm) {
+        mealForm.addEventListener('submit', () => {
+            const submitButton = mealForm.querySelector('button[type="submit"]');
+            if (submitButton) {
+                submitButton.disabled = true;
+                submitButton.textContent = 'Saving...';
+            }
+        });
+    }
     const nutrientFields = [
         ['calories', 'Calories', 'kcal'],
         ['protein', 'Protein', 'g'],
@@ -72,6 +82,9 @@ document.querySelectorAll('[data-smart-tracker]').forEach((tracker) => {
         const select = row.querySelector('[data-food-select]');
         const option = select.selectedOptions[0];
         const isCustom = select.value === 'custom';
+        const isRecipe = option?.dataset.itemType === 'recipe';
+        const recipePreview = row.querySelector('[data-recipe-preview]');
+        const recipeIdInput = row.querySelector('[data-recipe-id]');
         const customFields = row.querySelector('[data-custom-food]');
         const customName = row.querySelector('input[name="custom_food_name"]');
         const customCategory = row.querySelector('input[name="custom_category"]');
@@ -84,6 +97,41 @@ document.querySelectorAll('[data-smart-tracker]').forEach((tracker) => {
         customFields.hidden = !isCustom;
         customName.required = isCustom;
         customCategory.required = isCustom;
+        if (recipeIdInput) {
+            recipeIdInput.value = isRecipe ? `recipe:${select.value.split(':')[1]}` : '';
+        }
+        if (recipePreview) {
+            if (isRecipe) {
+                const category = option.dataset.category || 'Recipe';
+                const dietary = option.dataset.dietary || 'Classification not recorded';
+                const calories = option.dataset.calories;
+                const previewItems = [
+                    `${category}`,
+                    `${dietary}`,
+                    calories !== '' ? `${calories} kcal per serving` : 'Calories not recorded'
+                ];
+                recipePreview.hidden = false;
+                recipePreview.replaceChildren();
+                if (option.dataset.image) {
+                    const image = document.createElement('img');
+                    image.src = option.dataset.image;
+                    image.alt = '';
+                    recipePreview.appendChild(image);
+                }
+                const previewText = document.createElement('div');
+                const name = document.createElement('strong');
+                name.textContent = option.textContent.split(' · Recipe')[0].trim();
+                const details = document.createElement('span');
+                details.textContent = previewItems.join(' · ');
+                const nutrition = document.createElement('small');
+                nutrition.textContent = `Protein ${option.dataset.protein || '—'} g · Carbohydrates ${option.dataset.carbohydrates || '—'} g · Fat ${option.dataset.fat || '—'} g · Fibre ${option.dataset.fiber || '—'} g`;
+                previewText.append(name, details, nutrition);
+                recipePreview.appendChild(previewText);
+            } else {
+                recipePreview.hidden = true;
+                recipePreview.replaceChildren();
+            }
+        }
         referenceOutput.textContent = '';
         nutritionOutput.replaceChildren();
 
@@ -111,6 +159,33 @@ document.querySelectorAll('[data-smart-tracker]').forEach((tracker) => {
         if (!Number.isFinite(quantity) || quantity <= 0) {
             noteOutput.textContent = 'Enter a quantity to preview this item.';
             return null;
+        }
+        if (isRecipe) {
+            if (unit !== 'serving') {
+                noteOutput.textContent = 'Recipe nutrition is calculated per serving. Choose Servings.';
+                return null;
+            }
+            const totals = {};
+            for (const [key] of nutrientFields) {
+                const perServing = Number(option.dataset[key]);
+                totals[key] = option.dataset[key] !== '' && Number.isFinite(perServing)
+                    ? perServing * quantity
+                    : null;
+            }
+            if (Object.values(totals).every((value) => value === null)) {
+                noteOutput.textContent = 'Nutrition data unavailable because this recipe has no recorded nutrient values.';
+                return null;
+            }
+            const fragment = document.createDocumentFragment();
+            for (const [key, label, nutrientUnit] of nutrientFields) {
+                if (totals[key] === null) continue;
+                const value = document.createElement('span');
+                value.textContent = `${label} ${totals[key].toFixed(1)} ${nutrientUnit}`;
+                fragment.appendChild(value);
+            }
+            nutritionOutput.appendChild(fragment);
+            noteOutput.textContent = 'Calculated from the recipe serving basis.';
+            return totals;
         }
         const converted = quantityInGrams(food, quantity, unit);
         if (!converted) {
@@ -199,11 +274,20 @@ document.querySelectorAll('[data-smart-tracker]').forEach((tracker) => {
     const syncFoodSearch = (searchInput) => {
         const row = searchInput.closest('[data-meal-item]');
         const select = row.querySelector('[data-food-select]');
+        const recipeIdInput = row.querySelector('[data-recipe-id]');
         const entered = searchInput.value.trim();
         const match = Array.from(select.options).find(
             (option) => option.value && option.textContent.trim() === entered
         );
         select.value = match ? match.value : '';
+        if (recipeIdInput) {
+            recipeIdInput.value = match?.dataset.itemType === 'recipe'
+                ? `recipe:${match.value.split(':')[1]}`
+                : '';
+        }
+        if (match?.dataset.itemType === 'recipe') {
+            row.querySelector('[data-quantity-unit]').value = 'serving';
+        }
     };
 
     foodList.querySelectorAll('[data-meal-item]').forEach(setupFoodSearch);
@@ -215,8 +299,19 @@ document.querySelectorAll('[data-smart-tracker]').forEach((tracker) => {
     });
     foodList.addEventListener('change', (event) => {
         if (event.target.matches('[data-food-select]')) {
-            const searchInput = event.target.closest('[data-meal-item]').querySelector('[data-food-search]');
-            searchInput.value = event.target.selectedOptions[0].textContent.trim();
+            const row = event.target.closest('[data-meal-item]');
+            const searchInput = row.querySelector('[data-food-search]');
+            const recipeIdInput = row.querySelector('[data-recipe-id]');
+            const option = event.target.selectedOptions[0];
+            searchInput.value = option.textContent.trim();
+            if (recipeIdInput) {
+                recipeIdInput.value = option.dataset.itemType === 'recipe'
+                    ? `recipe:${option.value.split(':')[1]}`
+                    : '';
+            }
+            if (option.dataset.itemType === 'recipe') {
+                row.querySelector('[data-quantity-unit]').value = 'serving';
+            }
         }
         updateMealPreview();
     });

@@ -142,6 +142,7 @@ CREATE TABLE IF NOT EXISTS tracker_entries (
     entry_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     meal_id INT NOT NULL,
     food_id INT,
+    recipe_id INT,
     food_name VARCHAR(255) NOT NULL,
     category_name VARCHAR(150),
     quantity_reference VARCHAR(255),

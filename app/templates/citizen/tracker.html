@@ -3,16 +3,35 @@
 {% macro food_item_row(item) %}
 <div class="tracker-food-item" data-meal-item>
     <div class="tracker-food-row">
-        <label>Search foods
+        <label>Food item or recipe
             <input type="search" name="food_search" data-food-search list="tracker-food-options"
-                   value="{% if item.get('food_id') == 'custom' %}Custom Food{% elif item.get('food_id') %}{% for food in foods %}{% if item.get('food_id')|string == food.food_id|string %}{{ food.food_name }} · {{ food.category_name }}{% if food.calories_kcal is not none %} · {{ food.calories_kcal }} kcal{% endif %}{% endif %}{% endfor %}{% else %}{{ item.get('food_search', '') }}{% endif %}"
-                   placeholder="Type a food name">
+                   value="{% if item.get('food_id') == 'custom' %}Custom Food{% elif item.get('recipe_id') %}{% for recipe in recipes %}{% if item.get('recipe_id')|string == 'recipe:' ~ recipe.recipe_id|string %}{{ recipe.recipe_name }} · Recipe{% if recipe.calories_per_serving is not none %} · {{ recipe.calories_per_serving }} kcal per serving{% endif %}{% endif %}{% endfor %}{% elif item.get('food_id') %}{% for food in foods %}{% if item.get('food_id')|string == food.food_id|string %}{{ food.food_name }} · {{ food.category_name }}{% if food.calories_kcal is not none %} · {{ food.calories_kcal }} kcal{% endif %}{% endif %}{% endfor %}{% else %}{{ item.get('food_search', '') }}{% endif %}"
+                   placeholder="Search a food or recipe">
         </label>
-        <label>Food item
+        <label>Selection
             <select name="food_id" data-food-select required>
-                <option value="">Choose a food</option>
+                <option value="">Choose a food or recipe</option>
+                <optgroup label="Recipes">
+                {% for recipe in recipes %}
+                <option value="recipe:{{ recipe.recipe_id }}"
+                    data-item-type="recipe"
+                    data-category="{{ recipe.category or recipe.meal_category or 'Recipe' }}"
+                    data-dietary="{{ recipe.dietary_category or ('Vegetarian' if recipe.is_vegetarian else '') }}"
+                    data-image="{{ recipe.image_url or '' }}"
+                    data-calories="{{ recipe.calories_per_serving if recipe.calories_per_serving is not none else '' }}"
+                    data-protein="{{ recipe.protein_g if recipe.protein_g is not none else '' }}"
+                    data-carbohydrates="{{ recipe.carbohydrates_g if recipe.carbohydrates_g is not none else '' }}"
+                    data-fat="{{ recipe.fat_g if recipe.fat_g is not none else '' }}"
+                    data-fiber="{{ recipe.fiber_g if recipe.fiber_g is not none else '' }}"
+                    {% if item.get('recipe_id')|string == 'recipe:' ~ recipe.recipe_id|string %}selected{% endif %}>
+                    {{ recipe.recipe_name }} · Recipe{% if recipe.calories_per_serving is not none %} · {{ recipe.calories_per_serving }} kcal per serving{% endif %}
+                </option>
+                {% endfor %}
+                </optgroup>
+                <optgroup label="Foods">
                 {% for food in foods %}
                 <option value="{{ food.food_id }}"
+                    data-item-type="food"
                     data-category="{{ food.category_name }}"
                     data-food-serving-reference="{{ food.serving_reference or '' }}"
                     data-calories="{{ food.calories_kcal if food.calories_kcal is not none else '' }}"
@@ -26,8 +45,10 @@
                     {{ food.food_name }} · {{ food.category_name }}{% if food.calories_kcal is not none %} · {{ food.calories_kcal }} kcal{% endif %}
                 </option>
                 {% endfor %}
+                </optgroup>
                 <option value="custom" {% if item.get('food_id') == 'custom' %}selected{% endif %}>Custom Food</option>
             </select>
+            <input type="hidden" name="recipe_id" value="{{ item.get('recipe_id', '') }}" data-recipe-id>
         </label>
         <label>Quantity
             <input name="quantity_value" type="number" min="0.001" max="1000000" step="any"
@@ -52,6 +73,7 @@
         <p class="muted">Custom foods are saved to this meal, but nutrition is unavailable until a matching database food is selected.</p>
     </div>
     <input type="hidden" name="legacy_quantity_reference" value="{{ item.get('legacy_quantity_reference', '') }}">
+    <div class="tracker-recipe-preview" data-recipe-preview hidden></div>
     <p class="tracker-reference" data-serving-reference></p>
     <p class="tracker-conversion-note" data-conversion-note aria-live="polite">Nutrition preview will appear when the food and quantity are supported.</p>
     <div class="tracker-item-nutrition" data-item-nutrition aria-live="polite"></div>
@@ -568,6 +590,7 @@
 </section>
 
 <datalist id="tracker-food-options">
+    {% for recipe in recipes %}<option value="{{ recipe.recipe_name }} · Recipe{% if recipe.calories_per_serving is not none %} · {{ recipe.calories_per_serving }} kcal per serving{% endif %}"></option>{% endfor %}
     {% for food in foods %}<option value="{{ food.food_name }} · {{ food.category_name }}{% if food.calories_kcal is not none %} · {{ food.calories_kcal }} kcal{% endif %}"></option>{% endfor %}
     <option value="Custom Food"></option>
 </datalist>

@@ -439,6 +439,29 @@ def _nutrition_for(food, quantity_grams):
     return values if any(value is not None for value in values.values()) else None
 
 
+def _nutrition_for_recipe(recipe, servings):
+    if not recipe or servings is None or servings <= 0:
+        return None
+    fields = (
+        ("calories", "calories_per_serving"),
+        ("protein", "protein_g"),
+        ("carbohydrates", "carbohydrates_g"),
+        ("fat", "fat_g"),
+        ("fiber", "fiber_g"),
+    )
+    values = {}
+    for key, field in fields:
+        amount_per_serving = _decimal(recipe.get(field))
+        values[key] = (
+            (amount_per_serving * servings).quantize(
+                Decimal("0.000001"), rounding=ROUND_HALF_UP
+            )
+            if amount_per_serving is not None
+            else None
+        )
+    return values if any(value is not None for value in values.values()) else None
+
+
 def _summarize_items(items):
     summaries = {}
     has_any_data = False
@@ -473,7 +496,19 @@ def _present_entry(row):
         grams, approximate, note = _quantity_to_grams(row, amount, unit)
     if not note and grams is None:
         note = "Nutrition data unavailable for this quantity."
+    recipe = row if row.get("recipe_id") is not None else None
     food = row if row.get("food_id") is not None else None
+    if recipe:
+        recipe_values = {
+            "calories_per_serving": row.get("calories_per_serving"),
+            "protein_g": row.get("recipe_protein_g"),
+            "carbohydrates_g": row.get("recipe_carbohydrates_g"),
+            "fat_g": row.get("recipe_fat_g"),
+            "fiber_g": row.get("recipe_fiber_g"),
+        }
+        nutrition = _nutrition_for_recipe(recipe_values, amount) if unit == "serving" else None
+    else:
+        nutrition = _nutrition_for(food, grams)
     return {
         "entry_id": row.get("entry_id"),
         "food_id": row.get("food_id"),
@@ -489,7 +524,7 @@ def _present_entry(row):
         "conversion_note": note,
         "serving_reference": row.get("serving_reference") or "",
         "data_quality": row.get("data_quality") or "",
-        "nutrition": _nutrition_for(food, grams),
+        "nutrition": nutrition,
         "vitamins": row.get("vitamins") or "",
         "minerals": row.get("minerals") or "",
     }
@@ -499,15 +534,19 @@ def _meal_select_sql():
     return """
         SELECT m.meal_id, m.meal_name, m.meal_date, m.meal_time, m.notes,
                m.is_favorite,
-               t.entry_id, t.food_id, t.food_name, t.category_name,
+               t.entry_id, t.food_id, t.recipe_id, t.food_name, t.category_name,
                t.quantity_reference, t.quantity_value, t.quantity_unit,
                t.quantity_grams, t.conversion_is_approximate, t.conversion_note,
                f.serving_reference, f.calories_kcal, f.protein_g,
                f.carbohydrates_g, f.fat_g, f.fiber_g, f.sugar_g,
-               f.vitamins, f.minerals, f.data_quality
+               f.vitamins, f.minerals, f.data_quality,
+               r.calories_per_serving, r.protein_g AS recipe_protein_g,
+               r.carbohydrates_g AS recipe_carbohydrates_g,
+               r.fat_g AS recipe_fat_g, r.fiber_g AS recipe_fiber_g
         FROM meal_records m
         LEFT JOIN tracker_entries t ON t.meal_id=m.meal_id
         LEFT JOIN foods f ON f.food_id=t.food_id
+        LEFT JOIN recipes r ON r.recipe_id=t.recipe_id
         WHERE m.user_id=%s
     """
 
@@ -689,6 +728,7 @@ def _daily_meal_score(meals, water_total):
 
 def _meal_form_items():
     food_ids = request.form.getlist("food_id")
+    recipe_ids = request.form.getlist("recipe_id")
     quantities = request.form.getlist("quantity_value")
     units = request.form.getlist("quantity_unit")
     custom_names = request.form.getlist("custom_food_name")
@@ -697,6 +737,7 @@ def _meal_form_items():
     legacy_references = request.form.getlist("legacy_quantity_reference")
     count = max(
         len(food_ids),
+        len(recipe_ids),
         len(quantities),
         len(units),
         len(custom_names),
@@ -707,6 +748,7 @@ def _meal_form_items():
     return [
         {
             "food_id": food_ids[index] if index < len(food_ids) else "",
+            "recipe_id": recipe_ids[index] if index < len(recipe_ids) else "",
             "quantity_value": quantities[index] if index < len(quantities) else "",
             "quantity_unit": units[index] if index < len(units) else "",
             "custom_food_name": custom_names[index] if index < len(custom_names) else "",
@@ -745,13 +787,26 @@ def _validate_meal_form():
         ORDER BY f.food_name
         """
     )
+    recipes = fetch_all(
+        """
+        SELECT recipe_id, recipe_name, category, meal_category,
+               dietary_category, is_vegetarian, image_url,
+               calories_per_serving, protein_g, carbohydrates_g, fat_g,
+               fiber_g, servings
+        FROM recipes
+        WHERE recipe_name IS NOT NULL AND TRIM(recipe_name) <> ''
+        ORDER BY recipe_name
+        """
+    )
     foods_by_id = {str(food["food_id"]): food for food in foods}
+    recipes_by_id = {str(recipe["recipe_id"]): recipe for recipe in recipes}
     submitted = _meal_form_items()
     items = []
     allowed_units = {unit for unit, _label in UNITS}
 
     for index, raw in enumerate(submitted, start=1):
         selected_food = raw["food_id"].strip()
+        selected_recipe = raw.get("recipe_id", "").strip()
         amount_text = raw["quantity_value"].strip()
         unit = raw["quantity_unit"].strip()
         custom_name = raw["custom_food_name"].strip()
@@ -760,12 +815,25 @@ def _validate_meal_form():
         legacy_reference = raw["legacy_quantity_reference"].strip()
         if not any((selected_food, amount_text, custom_name, custom_category, food_search, legacy_reference)):
             continue
-        if not selected_food:
+        if not selected_food and not selected_recipe:
             errors.append(
-                f"Food item {index}: select a food suggestion or choose the custom-food option."
+                f"Food item {index}: select a food or recipe from the dropdown."
             )
             continue
-        if selected_food == "custom":
+        is_recipe = False
+        if selected_recipe.startswith("recipe:"):
+            recipe_id_value = selected_recipe.split(":", 1)[1]
+            recipe = recipes_by_id.get(recipe_id_value)
+            if not recipe:
+                errors.append(f"Food item {index}: select a valid recipe.")
+                continue
+            food_id = None
+            recipe_id = recipe["recipe_id"]
+            food_name = recipe["recipe_name"]
+            category_name = recipe["category"] or recipe["meal_category"] or "Recipe"
+            food = recipe
+            is_recipe = True
+        elif selected_food == "custom":
             if not custom_name or len(custom_name) > 255:
                 errors.append(f"Food item {index}: enter a food name (up to 255 characters).")
                 continue
@@ -773,6 +841,7 @@ def _validate_meal_form():
                 errors.append(f"Food item {index}: enter a category (up to 150 characters).")
                 continue
             food_id = None
+            recipe_id = None
             food_name = custom_name
             category_name = custom_category
             food = None
@@ -782,6 +851,7 @@ def _validate_meal_form():
                 errors.append(f"Food item {index}: select a food from the food database.")
                 continue
             food_id = food["food_id"]
+            recipe_id = None
             food_name = food["food_name"]
             category_name = food["category_name"]
 
@@ -793,6 +863,7 @@ def _validate_meal_form():
                 items.append(
                     {
                         "food_id": food_id,
+                        "recipe_id": recipe_id,
                         "food_name": food_name,
                         "category_name": category_name,
                         "quantity_value": None,
@@ -815,10 +886,22 @@ def _validate_meal_form():
         if amount > Decimal("1000000"):
             errors.append(f"Food item {index}: quantity is too large.")
             continue
-        grams, approximate, conversion_note = _quantity_to_grams(food, amount, unit)
+        if is_recipe:
+            if unit != "serving":
+                errors.append(
+                    f"Food item {index}: recipe nutrition is available per serving; "
+                    "choose Servings."
+                )
+                continue
+            grams = None
+            approximate = False
+            conversion_note = "Calculated from the recipe's per-serving nutrition."
+        else:
+            grams, approximate, conversion_note = _quantity_to_grams(food, amount, unit)
         items.append(
             {
                 "food_id": food_id,
+                "recipe_id": recipe_id,
                 "food_name": food_name,
                 "category_name": category_name,
                 "quantity_value": amount,
@@ -889,15 +972,16 @@ def _save_meal(user_id, meal_id, data):
             db.execute(
                 """
                 INSERT INTO tracker_entries (
-                    meal_id, food_id, food_name, category_name, quantity_reference,
+                    meal_id, food_id, recipe_id, food_name, category_name, quantity_reference,
                     quantity_value, quantity_unit, quantity_grams,
                     conversion_is_approximate, conversion_note
                 )
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                 """,
                 (
                     meal_id,
                     item["food_id"],
+                    item["recipe_id"],
                     item["food_name"],
                     item["category_name"] or None,
                     item["quantity_reference"] or None,
@@ -1275,7 +1359,7 @@ def _form_values_for_meal(meal_id, user_id):
         abort(404)
     rows = fetch_all(
         """
-        SELECT entry_id, food_id, food_name, category_name, quantity_reference,
+        SELECT entry_id, food_id, recipe_id, food_name, category_name, quantity_reference,
                quantity_value, quantity_unit
         FROM tracker_entries WHERE meal_id=%s ORDER BY entry_id
         """,
@@ -1287,10 +1371,12 @@ def _form_values_for_meal(meal_id, user_id):
         unit = row.get("quantity_unit")
         if amount is None or not unit:
             amount, unit = _parse_legacy_quantity(row.get("quantity_reference"))
-        is_custom = row.get("food_id") is None
+        is_custom = row.get("food_id") is None and row.get("recipe_id") is None
+        recipe_id = row.get("recipe_id")
         items.append(
             {
-                "food_id": "custom" if is_custom else str(row["food_id"]),
+                "food_id": "custom" if is_custom else ("" if recipe_id else str(row["food_id"])),
+                "recipe_id": f"recipe:{recipe_id}" if recipe_id else "",
                 "quantity_value": str(amount) if amount is not None else "",
                 "quantity_unit": unit or "g",
                 "custom_food_name": row["food_name"] if is_custom else "",
@@ -1446,6 +1532,17 @@ def _render_tracker(form_values=None, selected_date=None):
         FROM foods f
         JOIN food_categories fc ON fc.category_id=f.category_id
         ORDER BY f.food_name
+        """
+    )
+    recipes = fetch_all(
+        """
+        SELECT recipe_id, recipe_name, category, meal_category,
+               dietary_category, is_vegetarian, image_url,
+               calories_per_serving, protein_g, carbohydrates_g, fat_g,
+               fiber_g, servings
+        FROM recipes
+        WHERE recipe_name IS NOT NULL AND TRIM(recipe_name) <> ''
+        ORDER BY recipe_name
         """
     )
     goals = fetch_one("SELECT * FROM nutrition_goals WHERE user_id=%s", (user_id,)) or {}
@@ -1750,6 +1847,7 @@ def _render_tracker(form_values=None, selected_date=None):
     return render_template(
         "citizen/tracker.html",
         foods=foods,
+        recipes=recipes,
         meal_types=MEAL_TYPES,
         units=UNITS,
         selected_date=selected_date,
