@@ -87,9 +87,11 @@ class _CursorAdapter:
         return self._cursor.lastrowid
 
     def close(self):
-        # Drain unread rows; mysql-connector 9.x raises "Unread result found" otherwise.
-        if getattr(self._cursor, "with_rows", False):
-            self._cursor.fetchall()
+        try:
+            if self._cursor.with_rows:
+                self._cursor.fetchall()
+        except Exception:
+            pass
         self._cursor.close()
 
 
