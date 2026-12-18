@@ -87,6 +87,11 @@ class _CursorAdapter:
         return self._cursor.lastrowid
 
     def close(self):
+        try:
+            if self._cursor.with_rows:
+                self._cursor.fetchall()
+        except Exception:
+            pass
         self._cursor.close()
 
 
